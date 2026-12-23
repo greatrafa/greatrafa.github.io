@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Small-Business Compliance &amp; Operations Tools</title>
+  <meta name="description" content="Free browser tools for kitchens, backflow testers, and contractors: FDA Big 9 allergen checker, backflow test due-date calculator, and conditional vs unconditional lien waiver chooser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Small-Business Compliance &amp; Operations Tools">
+  <meta property="og:title" content="Free Small-Business Compliance &amp; Operations Tools">
+  <meta property="og:description" content="Three free mini-tools: FDA Big 9 allergen scanner, backflow test due-date calculator, and lien waiver chooser. No signup required.">
+  <meta property="og:url" content="https://greatrafa.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Small-Business Compliance &amp; Operations Tools">
+  <meta name="twitter:description" content="Three free mini-tools: FDA Big 9 allergen scanner, backflow test due-date calculator, and lien waiver chooser. No signup required.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #ffffff;
+      --line: #e4ddd0;
+      --accent: #0f6e56;
+      --accent-2: #1d4e89;
+      --accent-3: #9a3412;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    img, svg { max-width: 100%; }
+    a { color: var(--accent-2); }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    header.hero {
+      padding: 48px 0 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent);
+      background: #e5f4ee;
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+    .lede {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 42rem;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 12px 0 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .card p { margin: 0 0 18px; color: var(--muted); flex: 1; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      text-align: center;
+    }
+    .food .tag { color: #0f6e56; }
+    .food .btn { background: #0f6e56; }
+    .water .tag { color: #1d4e89; }
+    .water .btn { background: #1d4e89; }
+    .lien .tag { color: #9a3412; }
+    .lien .btn { background: #9a3412; }
+    .note {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 40px;
+    }
+    .note h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .note p { margin: 0; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      header.hero { padding-top: 32px; }
+    }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card, .note { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Wave 1 free tools</div>
+      <h1>Free Small-Business Compliance &amp; Operations Tools</h1>
+      <p class="lede">Three fast, browser-only helpers for kitchens, backflow testers, and contractors. Paste, calculate, or answer a few questions — no account, no install, and no data leaves your device.</p>
+    </header>
+
+    <section class="grid" aria-label="Mini tools">
+      <article class="card food">
+        <div class="tag">AllergenGuard</div>
+        <h2>FDA Big 9 Allergen Checker</h2>
+        <p>Paste a recipe or ingredient list to flag milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soy, and sesame — including common derivatives.</p>
+        <a class="btn" href="/big-9-allergen-checker/">Open allergen checker</a>
+      </article>
+      <article class="card water">
+        <div class="tag">BackflowCert AI</div>
+        <h2>Backflow Test Due Date Calculator</h2>
+        <p>Enter the last test date to get the next due date, 30-day reminder, 60-day outreach window, and a copyable customer reminder for RPZ, DCVA, PVB, and SVB assemblies.</p>
+        <a class="btn" href="/backflow-test-due-date-calculator/">Open due-date calculator</a>
+      </article>
+      <article class="card lien">
+        <div class="tag">LienWaiver Autopilot</div>
+        <h2>Conditional vs Unconditional Lien Waiver</h2>
+        <p>Answer three questions to see whether you need a conditional or unconditional, progress or final waiver, plus a flag for statutory-form states.</p>
+        <a class="btn" href="/conditional-vs-unconditional-lien-waiver/">Open waiver chooser</a>
+      </article>
+    </section>
+
+    <section class="note">
+      <h2>Built for Google-indexable, on-device use</h2>
+      <p>Each tool runs entirely in the browser with plain HTML, CSS, and JavaScript. Results are kitchen, scheduling, or drafting estimates — not lab analysis, utility certification, or legal advice.</p>
+    </section>
+  </div>
+  <footer>
+    <div class="wrap">Free tools for small-business operators. Estimates only — confirm requirements with your lab, water purveyor, or counsel.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://greatrafa.github.io/sitemap.xml

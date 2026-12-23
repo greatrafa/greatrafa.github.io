@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FDA Big 9 Allergen Checker: Free Ingredient Scanner | AllergenGuard</title>
+  <meta name="description" content="Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens (milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy, sesame) and common derivatives.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/big-9-allergen-checker/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllergenGuard">
+  <meta property="og:title" content="FDA Big 9 Allergen Checker: Free Ingredient Scanner | AllergenGuard">
+  <meta property="og:description" content="Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens (milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy, sesame) and common derivatives.">
+  <meta property="og:url" content="https://greatrafa.github.io/big-9-allergen-checker/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FDA Big 9 Allergen Checker: Free Ingredient Scanner | AllergenGuard">
+  <meta name="twitter:description" content="Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens and common derivatives.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FDA Big 9 Allergen Checker",
+    "url": "https://greatrafa.github.io/big-9-allergen-checker/",
+    "description": "Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens and common derivatives.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the FDA Big 9 food allergens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The FDA major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. Sesame became the ninth major allergen under the FASTER Act, with labeling required for foods introduced on or after January 1, 2023."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this checker replace a lab test or allergen control plan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a keyword scanner for kitchen estimates. It does not detect cross-contact, validate supplier specs, or replace laboratory analysis, a food safety plan, or regulatory review."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did sesame get flagged from tahini or gingelly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sesame often appears under other names, including tahini, tahina, benniseed, gingelly, benne, and til. The FASTER Act requires sesame to be declared like the other major allergens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will almond milk or coconut flour be treated as dairy or wheat?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The scanner tries to avoid common false positives. Plant milks such as almond milk or oat milk are not treated as dairy milk, and nut or coconut flours are not treated as wheat. Always confirm the actual ingredient statement from your supplier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the Contains statement on a packaged food label?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Treat the Contains draft as a starting point only. Packaged food labeling, cottage food rules, and advisory statements vary by product and state. Generate a full Nutrition Facts label and review it before printing."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #fff;
+      --line: #e4ddd0;
+      --accent: #0f6e56;
+      --accent-ink: #0b5342;
+      --warn: #9a3412;
+      --mark: #fde68a;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-ink); }
+    .wrap { width: min(860px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 0 8px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; text-decoration: none; color: var(--ink); }
+    .back { font-size: 0.92rem; }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+    }
+    .lede { color: var(--muted); margin: 0 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    textarea, input, select, button { font: inherit; }
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border: 1px solid #cfc6b6;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: #eef6f3; color: var(--accent-ink); }
+    .secondary { background: #1c2430; color: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+    .chip {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .chip.none { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+    .highlight {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #faf7f1;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+    }
+    mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 4px; }
+    .contains {
+      width: 100%;
+      min-height: 72px;
+      border: 1px solid #cfc6b6;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .muted { color: var(--muted); }
+    .cta-stack { display: grid; gap: 10px; }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    h3 { font-size: 1.02rem; margin: 16px 0 6px; }
+    ul { padding-left: 1.15rem; }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    .hidden { display: none; }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card { padding: 16px; }
+      button, .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">AllergenGuard tools</a>
+      <a class="back" href="/">All free tools</a>
+    </div>
+
+    <h1>FDA Big 9 Allergen Checker</h1>
+    <p class="lede">Paste a recipe or ingredient list to flag the FDA Big 9 allergens and common derivatives. Matching terms are highlighted, and you get a copyable Contains statement draft.</p>
+
+    <section class="card" aria-labelledby="tool-heading">
+      <h2 id="tool-heading">Scan an ingredient list</h2>
+      <label for="ingredients">Recipe or ingredient list</label>
+      <textarea id="ingredients" placeholder="Example: whole wheat flour, butter, eggs, milk, soy lecithin, tahini..."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="check-btn">Check Allergens</button>
+        <button type="button" class="ghost" id="sample-btn">Load sample recipe</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="results" aria-live="polite">
+      <h2>Matched FDA Big 9 allergens</h2>
+      <div class="chips" id="allergen-chips"></div>
+      <h3>Highlighted matches</h3>
+      <div class="highlight" id="highlighted"></div>
+      <h3>Contains statement draft</h3>
+      <textarea class="contains" id="contains" readonly></textarea>
+      <div class="row">
+        <button type="button" class="ghost" id="copy-btn">Copy Contains statement</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cta-stack">
+        <a class="btn primary" href="https://allergenguard.apps.grok.bot/?utm_source=seo-minitool&amp;utm_medium=organic&amp;utm_campaign=wave1-visibility">Generate full FDA Nutrition Facts label free →</a>
+        <a class="btn secondary" href="https://buy.stripe.com/aFa8wO6ak4KmdM6f25d7q05?client_reference_id=seo_big9">Founding Kitchen Lifetime · $249 (15 seats)</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">Kitchen estimates only — not lab analysis or regulatory/legal review. Cottage food and labeling rules vary by state.</p>
+
+    <section class="card">
+      <h2>FDA Big 9 allergens, including the FASTER Act sesame update</h2>
+      <p>U.S. packaged foods must declare the major food allergens in plain language. The original FALCPA list covered eight allergens. The FASTER Act added sesame as the ninth major allergen, with compliance required for foods introduced into interstate commerce on or after January 1, 2023.</p>
+      <ul>
+        <li><strong>Milk</strong> — including whey, casein, butter, cream, lactose, ghee, and many cheeses.</li>
+        <li><strong>Eggs</strong> — including albumen, mayonnaise, meringue, and dried egg.</li>
+        <li><strong>Fish</strong> — finfish such as anchovy, cod, salmon, tuna, and fish sauce.</li>
+        <li><strong>Crustacean shellfish</strong> — shrimp, crab, lobster, crayfish, and prawns. Mollusks such as clams are not part of the Big 9, though some buyers still ask about them.</li>
+        <li><strong>Tree nuts</strong> — almond, walnut, pecan, cashew, pistachio, hazelnut, and other tree nuts named on the label.</li>
+        <li><strong>Peanuts</strong> — including peanut butter, peanut flour, and groundnuts.</li>
+        <li><strong>Wheat</strong> — including flour, semolina, durum, couscous, farina, and many breadcrumbs.</li>
+        <li><strong>Soy</strong> — including soy lecithin, tofu, edamame, tamari, miso, and soy sauce.</li>
+        <li><strong>Sesame</strong> — including tahini, benniseed, gingelly, benne, and til.</li>
+      </ul>
+      <p class="muted">Highly refined oils and certain exempt ingredients can follow different labeling rules. This scanner flags common kitchen names; it does not decide exemptions.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>What are the FDA Big 9 food allergens?</summary>
+        <p>The FDA major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. Sesame became the ninth major allergen under the FASTER Act, with labeling required for foods introduced on or after January 1, 2023.</p>
+      </details>
+      <details>
+        <summary>Does this checker replace a lab test or allergen control plan?</summary>
+        <p>No. This is a keyword scanner for kitchen estimates. It does not detect cross-contact, validate supplier specs, or replace laboratory analysis, a food safety plan, or regulatory review.</p>
+      </details>
+      <details>
+        <summary>Why did sesame get flagged from tahini or gingelly?</summary>
+        <p>Sesame often appears under other names, including tahini, tahina, benniseed, gingelly, benne, and til. The FASTER Act requires sesame to be declared like the other major allergens.</p>
+      </details>
+      <details>
+        <summary>Will almond milk or coconut flour be treated as dairy or wheat?</summary>
+        <p>The scanner tries to avoid common false positives. Plant milks such as almond milk or oat milk are not treated as dairy milk, and nut or coconut flours are not treated as wheat. Always confirm the actual ingredient statement from your supplier.</p>
+      </details>
+      <details>
+        <summary>Can I use the Contains statement on a packaged food label?</summary>
+        <p>Treat the Contains draft as a starting point only. Packaged food labeling, cottage food rules, and advisory statements vary by product and state. Generate a full Nutrition Facts label and review it before printing.</p>
+      </details>
+    </section>
+
+    <footer>AllergenGuard free mini-tool. Results stay in your browser.</footer>
+  </div>
+
+  <script>
+    (function () {
+      var SAMPLE = [
+        "Sample bakery batch:",
+        "2 cups all-purpose flour",
+        "1/2 cup unsalted butter",
+        "2 large eggs",
+        "1 cup whole milk",
+        "1 tbsp soy lecithin",
+        "2 tbsp tahini",
+        "1/2 cup chopped walnuts",
+        "1 tsp anchovy paste",
+        "1/4 cup mayonnaise",
+        "Garnish: toasted sesame seeds and a squeeze of lemon."
+      ].join("\n");
+
+      var GROUPS = [
+        { id: "milk", label: "Milk", terms: ["milk", "whey", "casein", "caseinate", "butter", "cream", "lactose", "ghee", "yogurt", "yoghurt", "cheese", "buttermilk", "half-and-half", "half and half", "custard", "lactalbumin", "paneer", "ricotta", "mozzarella", "cheddar", "parmesan", "curds"] },
+        { id: "eggs", label: "Eggs", terms: ["eggs", "egg", "albumen", "albumin", "mayonnaise", "mayo", "meringue", "aioli", "ovalbumin", "lysozyme"] },
+        { id: "fish", label: "Fish", terms: ["fish sauce", "fish gelatin", "fish", "anchovies", "anchovy", "cod", "salmon", "tuna", "bass", "flounder", "haddock", "tilapia", "trout", "worcestershire", "surimi", "bonito", "dashi"] },
+        { id: "shellfish", label: "Crustacean shellfish", terms: ["crustacean shellfish", "shellfish", "shrimp", "prawns", "prawn", "crab", "lobster", "crayfish", "crawfish", "langoustine", "krill", "crustacean"] },
+        { id: "tree-nuts", label: "Tree nuts", terms: ["tree nuts", "tree nut", "brazil nuts", "brazil nut", "pine nuts", "pine nut", "almonds", "almond", "walnuts", "walnut", "pecans", "pecan", "cashews", "cashew", "pistachios", "pistachio", "hazelnuts", "hazelnut", "macadamia", "chestnuts", "chestnut", "praline", "marzipan", "gianduja", "nutella"] },
+        { id: "peanuts", label: "Peanuts", terms: ["peanut butter", "peanuts", "peanut", "groundnuts", "groundnut", "arachis"] },
+        { id: "wheat", label: "Wheat", terms: ["wheat flour", "bread crumbs", "breadcrumbs", "wheat germ", "wheat bran", "wheat", "flour", "semolina", "durum", "couscous", "farina", "spelt", "kamut", "einkorn", "farro", "bulgur", "seitan", "graham", "panko", "triticale", "matzo", "matzah"] },
+        { id: "soy", label: "Soy", terms: ["soy lecithin", "soy sauce", "soybeans", "soybean", "soya", "soy", "tofu", "edamame", "tamari", "tempeh", "miso"] },
+        { id: "sesame", label: "Sesame", terms: ["sesame seeds", "sesame", "tahini", "tahina", "benniseed", "gingelly", "benne", "til", "halvah", "halva"] }
+      ];
+
+      var PLANT_MILKS = ["almond", "coconut", "oat", "rice", "soy", "soya", "cashew", "hemp", "pea", "flax", "macadamia", "hazelnut", "walnut"];
+      var NON_MILK_BUTTERS = ["cocoa", "shea", "apple", "peanut", "almond", "cashew", "cookie", "mango", "sunflower", "seed"];
+      var NON_MILK_CREAMS = ["coconut", "tartar"];
+      var NON_WHEAT_FLOURS = ["almond", "coconut", "rice", "oat", "corn", "chickpea", "cassava", "tapioca", "potato", "buckwheat", "chestnut", "hazelnut", "peanut", "soy", "teff", "quinoa", "amaranth", "sorghum"];
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+
+      function wordRegex(term) {
+        var escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+        return new RegExp("(^|[^A-Za-z0-9])(" + escaped + ")(?![A-Za-z0-9])", "gi");
+      }
+
+      function previousWord(text, index) {
+        var slice = text.slice(0, index).toLowerCase();
+        var match = slice.match(/([a-z]+)[^a-z]*$/);
+        return match ? match[1] : "";
+      }
+
+      function nextWords(text, index) {
+        return text.slice(index).toLowerCase();
+      }
+
+      function isFalsePositive(text, start, term, groupId) {
+        var prev = previousWord(text, start);
+        var after = nextWords(text, start + term.length);
+        var lower = term.toLowerCase();
+
+        if (groupId === "milk" && lower === "milk" && PLANT_MILKS.indexOf(prev) !== -1) return true;
+        if (groupId === "milk" && lower === "butter" && NON_MILK_BUTTERS.indexOf(prev) !== -1) return true;
+        if (groupId === "milk" && lower === "cream") {
+          if (NON_MILK_CREAMS.indexOf(prev) !== -1) return true;
+          if (/^\s+of\s+tartar\b/.test(after)) return true;
+        }
+        if (/^-free\b/.test(after)) return true;
+        if (groupId === "wheat" && lower === "flour") {
+          if (NON_WHEAT_FLOURS.indexOf(prev) !== -1) return true;
+          if (prev === "free" && /gluten-free\s+flour\b/.test(text.slice(Math.max(0, start - 16), start + 5).toLowerCase())) return true;
+        }
+        if (groupId === "eggs" && (lower === "mayonnaise" || lower === "mayo")) {
+          if (prev === "free" && /egg-free\s+may(?:onnaise|o)\b/.test(text.slice(Math.max(0, start - 18), start + lower.length).toLowerCase())) return true;
+        }
+        if (groupId === "eggs" && (lower === "egg" || lower === "eggs")) {
+          if (prev === "eggplant") return true;
+        }
+        return false;
+      }
+
+      function scan(text) {
+        var found = [];
+        var ranges = [];
+        GROUPS.forEach(function (group) {
+          var matchedTerms = [];
+          group.terms.forEach(function (term) {
+            var re = wordRegex(term);
+            var match;
+            while ((match = re.exec(text)) !== null) {
+              var start = match.index + match[1].length;
+              var value = match[2];
+              if (isFalsePositive(text, start, value, group.id)) continue;
+              if (matchedTerms.indexOf(value.toLowerCase()) === -1) matchedTerms.push(value.toLowerCase());
+              ranges.push({ start: start, end: start + value.length });
+            }
+          });
+          if (matchedTerms.length) {
+            found.push({ id: group.id, label: group.label, terms: matchedTerms });
+          }
+        });
+        ranges.sort(function (a, b) { return a.start - b.start || b.end - a.end; });
+        var merged = [];
+        ranges.forEach(function (range) {
+          var last = merged[merged.length - 1];
+          if (last && range.start <= last.end) {
+            last.end = Math.max(last.end, range.end);
+          } else {
+            merged.push({ start: range.start, end: range.end });
+          }
+        });
+        return { found: found, ranges: merged };
+      }
+
+      function highlight(text, ranges) {
+        if (!text) return "";
+        var html = "";
+        var cursor = 0;
+        ranges.forEach(function (range) {
+          html += escapeHtml(text.slice(cursor, range.start));
+          html += "<mark>" + escapeHtml(text.slice(range.start, range.end)) + "</mark>";
+          cursor = range.end;
+        });
+        html += escapeHtml(text.slice(cursor));
+        return html;
+      }
+
+      function containsDraft(found) {
+        if (!found.length) return "No FDA Big 9 allergens matched in this ingredient list.";
+        return "Contains: " + found.map(function (item) { return item.label.toLowerCase(); }).join(", ") + ".";
+      }
+
+      var input = document.getElementById("ingredients");
+      var results = document.getElementById("results");
+      var chips = document.getElementById("allergen-chips");
+      var highlighted = document.getElementById("highlighted");
+      var contains = document.getElementById("contains");
+
+      function runCheck() {
+        var text = input.value.trim();
+        results.classList.remove("hidden");
+        if (!text) {
+          chips.innerHTML = '<span class="chip none">Paste an ingredient list to scan.</span>';
+          highlighted.textContent = "";
+          contains.value = "";
+          return;
+        }
+        var outcome = scan(text);
+        if (!outcome.found.length) {
+          chips.innerHTML = '<span class="chip none">No FDA Big 9 matches found.</span>';
+        } else {
+          chips.innerHTML = outcome.found.map(function (item) {
+            return '<span class="chip">' + escapeHtml(item.label) + "</span>";
+          }).join("");
+        }
+        highlighted.innerHTML = highlight(text, outcome.ranges);
+        contains.value = containsDraft(outcome.found);
+      }
+
+      document.getElementById("check-btn").addEventListener("click", runCheck);
+      document.getElementById("sample-btn").addEventListener("click", function () {
+        input.value = SAMPLE;
+        runCheck();
+      });
+      document.getElementById("copy-btn").addEventListener("click", function () {
+        var value = contains.value;
+        if (!value) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value);
+        } else {
+          contains.select();
+          document.execCommand("copy");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

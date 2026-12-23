@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backflow Test Due Date &amp; Renewal Calculator (Free) | BackflowCert AI</title>
+  <meta name="description" content="Calculate your next annual backflow preventer test due date, 335-day renewal reminder date, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/backflow-test-due-date-calculator/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BackflowCert AI">
+  <meta property="og:title" content="Backflow Test Due Date &amp; Renewal Calculator (Free) | BackflowCert AI">
+  <meta property="og:description" content="Calculate your next annual backflow preventer test due date, 335-day renewal reminder date, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.">
+  <meta property="og:url" content="https://greatrafa.github.io/backflow-test-due-date-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Backflow Test Due Date &amp; Renewal Calculator (Free) | BackflowCert AI">
+  <meta name="twitter:description" content="Calculate the next backflow test due date, 335-day reminder, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Backflow Test Due Date & Renewal Calculator",
+    "url": "https://greatrafa.github.io/backflow-test-due-date-calculator/",
+    "description": "Calculate your next annual backflow preventer test due date, 335-day renewal reminder date, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How often do backflow preventers need to be tested?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most water purveyors require an annual test of RPZ, DCVA, PVB, and SVB assemblies. Some sites, hazards, or local rules require semi-annual testing. Always confirm the interval printed on the utility notice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 335-day reminder date?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a 12-month cycle, day 335 is 30 days before the anniversary due date. This calculator sets the reminder 30 days before the computed due date so annual and semi-annual intervals both get a usable heads-up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why show a 60-day scheduling window?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many testers start customer outreach about 60 days before the due date so the assembly can be tested, paperwork filed, and any repair scheduled before the utility deadline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between RPZ, DCVA, PVB, and SVB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RPZ is a reduced pressure zone assembly used for high hazard. DCVA is a double check valve assembly for lower hazard. PVB is a pressure vacuum breaker, and SVB is a spill-resistant vacuum breaker. Test procedures and gauge readings differ by assembly type."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator certify a passing test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It only estimates scheduling dates from the last test date and interval. Certified testers remain responsible for field readings, repairs, and local water-purveyor forms."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #fff;
+      --line: #d5deea;
+      --accent: #1d4e89;
+      --accent-ink: #163a66;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-ink); }
+    .wrap { width: min(860px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 0 8px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; text-decoration: none; color: var(--ink); }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+    }
+    .lede { color: var(--muted); margin: 0 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    label { display: block; font-weight: 700; margin: 0 0 6px; }
+    .field { margin-bottom: 14px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #c3d0e0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: #e8eef6; color: var(--accent-ink); }
+    .secondary { background: #1c2430; color: #fff; }
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat {
+      background: #f5f8fc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+    .stat strong { display: block; font-size: 1.15rem; margin-top: 4px; word-break: break-word; }
+    .snippet { min-height: 120px; resize: vertical; }
+    .cta-stack { display: grid; gap: 10px; }
+    .disclaimer {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    @media (max-width: 640px) {
+      .grid-2, .results { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card { padding: 16px; }
+      button, .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">BackflowCert AI tools</a>
+      <a href="/">All free tools</a>
+    </div>
+
+    <h1>Backflow Test Due Date &amp; Renewal Calculator</h1>
+    <p class="lede">Pick the last test date, assembly type, and interval to see the next due date, 30-day reminder, 60-day outreach window, and a copyable customer reminder.</p>
+
+    <section class="card">
+      <h2>Calculate renewal dates</h2>
+      <div class="field">
+        <label for="last-test">Last test date</label>
+        <input id="last-test" type="date">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="assembly">Assembly type</label>
+          <select id="assembly">
+            <option value="RPZ">RPZ — Reduced pressure zone</option>
+            <option value="DCVA">DCVA — Double check valve assembly</option>
+            <option value="PVB">PVB — Pressure vacuum breaker</option>
+            <option value="SVB">SVB — Spill-resistant vacuum breaker</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="interval">Testing interval</label>
+          <select id="interval">
+            <option value="12" selected>Annual / 12 months</option>
+            <option value="6">Semi-annual / 6 months</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <h2>Scheduling results</h2>
+      <div class="results">
+        <div class="stat"><span>Next test due date</span><strong id="due-date">—</strong></div>
+        <div class="stat"><span id="reminder-label">335-day reminder date</span><strong id="reminder-date">—</strong></div>
+        <div class="stat"><span>60-day outreach window starts</span><strong id="window-date">—</strong></div>
+        <div class="stat"><span>Assembly</span><strong id="assembly-label">RPZ</strong></div>
+      </div>
+      <div class="field" style="margin-top:16px;">
+        <label for="snippet">Customer reminder snippet</label>
+        <textarea class="snippet" id="snippet" readonly></textarea>
+      </div>
+      <div class="row">
+        <button type="button" class="ghost" id="copy-btn">Copy reminder snippet</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cta-stack">
+        <a class="btn primary" href="https://backflowcert.apps.grok.bot/?utm_source=seo-minitool&amp;utm_medium=organic&amp;utm_campaign=wave1-visibility">Run free pass/fail check &amp; utility report PDF →</a>
+        <a class="btn secondary" href="https://buy.stripe.com/dRm28qgOY1ya9vQ3jnd7q06?client_reference_id=seo_duedate">Founding Lifetime · $249 (15 seats)</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">For scheduling guidance only. Certified testers remain responsible for verifying readings and local water-purveyor deadlines and form requirements.</p>
+
+    <section class="card">
+      <h2>Annual backflow testing and assembly types</h2>
+      <p>Most public water systems require a certified tester to inspect backflow prevention assemblies on a recurring schedule, usually every 12 months. The due date is typically counted from the last passing test or from the utility’s assigned anniversary. Missing that date can lead to notices, shutoff risk, or a failed compliance file even if the assembly still holds pressure.</p>
+      <p>This calculator adds the selected interval to the last test date, then backs up 30 days for a reminder and 60 days for outreach. On a true annual cycle, the 30-day reminder falls on day 335 after the last test.</p>
+      <ul>
+        <li><strong>RPZ</strong> — reduced pressure zone assembly for high-hazard isolation. Testers record relief valve opening and check-valve readings.</li>
+        <li><strong>DCVA</strong> — double check valve assembly commonly used on lower-hazard fire and domestic lines.</li>
+        <li><strong>PVB</strong> — pressure vacuum breaker, often on irrigation, installed above the highest downstream outlet.</li>
+        <li><strong>SVB</strong> — spill-resistant vacuum breaker, similar use to a PVB with a spill-resistant design.</li>
+      </ul>
+      <p>Local purveyors can require different intervals, repair deadlines, or submission forms. Use this page to plan the calendar, then confirm the notice from the water system.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>How often do backflow preventers need to be tested?</summary>
+        <p>Most water purveyors require an annual test of RPZ, DCVA, PVB, and SVB assemblies. Some sites, hazards, or local rules require semi-annual testing. Always confirm the interval printed on the utility notice.</p>
+      </details>
+      <details>
+        <summary>What is the 335-day reminder date?</summary>
+        <p>For a 12-month cycle, day 335 is 30 days before the anniversary due date. This calculator sets the reminder 30 days before the computed due date so annual and semi-annual intervals both get a usable heads-up.</p>
+      </details>
+      <details>
+        <summary>Why show a 60-day scheduling window?</summary>
+        <p>Many testers start customer outreach about 60 days before the due date so the assembly can be tested, paperwork filed, and any repair scheduled before the utility deadline.</p>
+      </details>
+      <details>
+        <summary>What is the difference between RPZ, DCVA, PVB, and SVB?</summary>
+        <p>RPZ is a reduced pressure zone assembly used for high hazard. DCVA is a double check valve assembly for lower hazard. PVB is a pressure vacuum breaker, and SVB is a spill-resistant vacuum breaker. Test procedures and gauge readings differ by assembly type.</p>
+      </details>
+      <details>
+        <summary>Does this calculator certify a passing test?</summary>
+        <p>No. It only estimates scheduling dates from the last test date and interval. Certified testers remain responsible for field readings, repairs, and local water-purveyor forms.</p>
+      </details>
+    </section>
+
+    <footer>BackflowCert AI free mini-tool. Dates are calculated in your browser.</footer>
+  </div>
+
+  <script>
+    (function () {
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function toISODate(date) {
+        return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+      }
+
+      function parseISODate(value) {
+        var parts = String(value || "").split("-").map(Number);
+        if (parts.length !== 3 || parts.some(function (n) { return !n && n !== 0; })) return null;
+        var date = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+        return date;
+      }
+
+      function addMonths(date, months) {
+        var year = date.getFullYear();
+        var month = date.getMonth() + months;
+        var day = date.getDate();
+        var result = new Date(year, month, 1);
+        var lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+        result.setDate(Math.min(day, lastDay));
+        return result;
+      }
+
+      function addDays(date, days) {
+        var result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        result.setDate(result.getDate() + days);
+        return result;
+      }
+
+      function formatLong(date) {
+        return date.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+      }
+
+      var lastTest = document.getElementById("last-test");
+      var assembly = document.getElementById("assembly");
+      var interval = document.getElementById("interval");
+      var dueEl = document.getElementById("due-date");
+      var reminderEl = document.getElementById("reminder-date");
+      var reminderLabel = document.getElementById("reminder-label");
+      var windowEl = document.getElementById("window-date");
+      var assemblyLabel = document.getElementById("assembly-label");
+      var snippet = document.getElementById("snippet");
+
+      function calculate() {
+        var start = parseISODate(lastTest.value);
+        assemblyLabel.textContent = assembly.value;
+        var months = Number(interval.value) === 6 ? 6 : 12;
+        reminderLabel.textContent = months === 12 ? "335-day reminder date" : "30-day reminder date";
+        if (!start) {
+          dueEl.textContent = "—";
+          reminderEl.textContent = "—";
+          windowEl.textContent = "—";
+          snippet.value = "";
+          return;
+        }
+        var due = addMonths(start, months);
+        var reminder = addDays(due, -30);
+        var windowStart = addDays(due, -60);
+        dueEl.textContent = formatLong(due);
+        reminderEl.textContent = formatLong(reminder);
+        windowEl.textContent = formatLong(windowStart);
+
+        var intervalLabel = months === 12 ? "annual" : "semi-annual";
+        snippet.value = "Reminder: your " + assembly.value + " backflow assembly is due for its " + intervalLabel +
+          " test on " + formatLong(due) + ". We recommend scheduling during the outreach window that opens " +
+          formatLong(windowStart) + ". A 30-day reminder date is " + formatLong(reminder) +
+          ". Please reply with a preferred appointment window so the test can be completed before the due date.";
+      }
+
+      lastTest.value = toISODate(new Date());
+      lastTest.addEventListener("input", calculate);
+      lastTest.addEventListener("change", calculate);
+      assembly.addEventListener("change", calculate);
+      interval.addEventListener("change", calculate);
+      document.getElementById("copy-btn").addEventListener("click", function () {
+        if (!snippet.value) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippet.value);
+        } else {
+          snippet.select();
+          document.execCommand("copy");
+        }
+      });
+      calculate();
+    })();
+  </script>
+</body>
+</html>

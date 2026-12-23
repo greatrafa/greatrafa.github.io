@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conditional vs Unconditional Lien Waiver: Free Waiver Chooser | LienWaiver Autopilot</title>
+  <meta name="description" content="Answer 3 quick questions to see which lien waiver fits: conditional or unconditional, progress or final, plus statutory-form state flags. Free draft PDF.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/conditional-vs-unconditional-lien-waiver/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LienWaiver Autopilot">
+  <meta property="og:title" content="Conditional vs Unconditional Lien Waiver: Free Waiver Chooser | LienWaiver Autopilot">
+  <meta property="og:description" content="Answer 3 quick questions to see which lien waiver fits: conditional or unconditional, progress or final, plus statutory-form state flags. Free draft PDF.">
+  <meta property="og:url" content="https://greatrafa.github.io/conditional-vs-unconditional-lien-waiver/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conditional vs Unconditional Lien Waiver: Free Waiver Chooser | LienWaiver Autopilot">
+  <meta name="twitter:description" content="Answer 3 quick questions to see which lien waiver fits: conditional or unconditional, progress or final, plus statutory-form state flags.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Conditional vs Unconditional Lien Waiver Chooser",
+    "url": "https://greatrafa.github.io/conditional-vs-unconditional-lien-waiver/",
+    "description": "Answer 3 quick questions to see which lien waiver fits: conditional or unconditional, progress or final, plus statutory-form state flags.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a conditional and unconditional lien waiver?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A conditional waiver takes effect only after the payment actually clears. An unconditional waiver takes effect when signed, even if the check later bounces. Use conditional until funds have cleared."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I use a progress waiver versus a final waiver?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use a progress waiver for a partial draw while work continues. Use a final waiver when the payment is intended to close out the contract or that claimant's remaining balance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which states require statutory lien waiver forms?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This chooser flags 12 statutory-form states: Arizona, California, Florida, Georgia, Massachusetts, Michigan, Mississippi, Missouri, Nevada, Texas, Utah, and Wyoming. Those states generally expect the prescribed waiver language."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I sign an unconditional waiver before the check clears?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That is risky. An unconditional waiver can release lien rights even if payment later fails. Wait until the bank confirms cleared funds, or use a conditional waiver."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this chooser legal advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is drafting guidance only. Confirm the required form with your state statute, contract, lender, and counsel before you sign or send a waiver."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f7f1ea;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #fff;
+      --line: #e6d8c8;
+      --accent: #9a3412;
+      --accent-ink: #7c2d12;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-ink); }
+    .wrap { width: min(860px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 0 8px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; text-decoration: none; color: var(--ink); }
+    h1 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+    }
+    .lede { color: var(--muted); margin: 0 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    fieldset {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin: 0 0 14px;
+      padding: 12px 14px 8px;
+      min-width: 0;
+    }
+    legend { font-weight: 800; padding: 0 6px; }
+    label.choice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    input, select, button { font: inherit; }
+    select {
+      width: 100%;
+      border: 1px solid #d6c4b0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .secondary { background: #1c2430; color: #fff; }
+    .badge {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .result-title { font-size: 1.25rem; margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .cta-stack { display: grid; gap: 10px; }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #faf6f1; }
+    .table-wrap { overflow-x: auto; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    .hidden { display: none; }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card { padding: 16px; }
+      button, .btn { width: 100%; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">LienWaiver Autopilot tools</a>
+      <a href="/">All free tools</a>
+    </div>
+
+    <h1>Conditional vs Unconditional Lien Waiver Chooser</h1>
+    <p class="lede">Answer three questions to get the recommended waiver type, when it takes effect, and a statutory-form notice if the project is in a prescribed-form state.</p>
+
+    <section class="card">
+      <h2>Three-question chooser</h2>
+      <fieldset>
+        <legend>1. Is this a progress payment or a final payment?</legend>
+        <label class="choice"><input type="radio" name="payment" value="progress"> Progress payment</label>
+        <label class="choice"><input type="radio" name="payment" value="final"> Final payment</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. Has the payment already cleared your bank?</legend>
+        <label class="choice"><input type="radio" name="cleared" value="no"> No / not yet</label>
+        <label class="choice"><input type="radio" name="cleared" value="yes"> Yes, cleared</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. Which U.S. state is the project in?</legend>
+        <label for="state" class="muted">All 50 states plus the District of Columbia</label>
+        <select id="state">
+          <option value="">Select a state</option>
+        </select>
+      </fieldset>
+      <p class="muted" id="chooser-hint">Answer all 3 questions, including the project state, to see the recommended waiver.</p>
+    </section>
+
+    <section class="card hidden" id="result" aria-live="polite">
+      <h2>Recommended waiver</h2>
+      <div id="badge-wrap"></div>
+      <p class="result-title" id="waiver-type"></p>
+      <p id="explanation"></p>
+      <p id="statutory-note" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <div class="cta-stack">
+        <a class="btn primary" href="https://lienwaiver-autopilot.apps.grok.bot/?utm_source=seo-minitool&amp;utm_medium=organic&amp;utm_campaign=wave1-visibility">Draft this waiver free →</a>
+        <a class="btn secondary" href="https://buy.stripe.com/00w5kCfKU0u60Zk5rvd7q09?client_reference_id=seo_chooser">Founding Lifetime · $249 (15 seats)</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">Drafting guidance and templates only — not legal advice. Confirm requirements for your state, contract, and lender.</p>
+
+    <section class="card">
+      <h2>The four common lien waiver types</h2>
+      <p>Most U.S. construction payments use one of four waivers. The first split is timing: progress versus final. The second split is payment status: conditional versus unconditional.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waiver type</th>
+              <th>Use when</th>
+              <th>When it takes effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Conditional progress</td>
+              <td>A partial draw is promised or issued, but funds have not cleared.</td>
+              <td>Only after the progress payment actually clears.</td>
+            </tr>
+            <tr>
+              <td>Unconditional progress</td>
+              <td>A partial draw has already cleared the bank.</td>
+              <td>When signed, for that progress amount.</td>
+            </tr>
+            <tr>
+              <td>Conditional final</td>
+              <td>Close-out payment is promised or issued, but funds have not cleared.</td>
+              <td>Only after the final payment actually clears.</td>
+            </tr>
+            <tr>
+              <td>Unconditional final</td>
+              <td>The final payment has already cleared the bank.</td>
+              <td>When signed, closing remaining lien rights for that claimant.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Twelve states are widely treated as statutory-form jurisdictions: AZ, CA, FL, GA, MA, MI, MS, MO, NV, TX, UT, and WY. In those states, a generic waiver can be unenforceable or rejected by a lender. Use the state-prescribed language.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>What is the difference between a conditional and unconditional lien waiver?</summary>
+        <p>A conditional waiver takes effect only after the payment actually clears. An unconditional waiver takes effect when signed, even if the check later bounces. Use conditional until funds have cleared.</p>
+      </details>
+      <details>
+        <summary>When should I use a progress waiver versus a final waiver?</summary>
+        <p>Use a progress waiver for a partial draw while work continues. Use a final waiver when the payment is intended to close out the contract or that claimant's remaining balance.</p>
+      </details>
+      <details>
+        <summary>Which states require statutory lien waiver forms?</summary>
+        <p>This chooser flags 12 statutory-form states: Arizona, California, Florida, Georgia, Massachusetts, Michigan, Mississippi, Missouri, Nevada, Texas, Utah, and Wyoming. Those states generally expect the prescribed waiver language.</p>
+      </details>
+      <details>
+        <summary>Can I sign an unconditional waiver before the check clears?</summary>
+        <p>That is risky. An unconditional waiver can release lien rights even if payment later fails. Wait until the bank confirms cleared funds, or use a conditional waiver.</p>
+      </details>
+      <details>
+        <summary>Is this chooser legal advice?</summary>
+        <p>No. It is drafting guidance only. Confirm the required form with your state statute, contract, lender, and counsel before you sign or send a waiver.</p>
+      </details>
+    </section>
+
+    <footer>LienWaiver Autopilot free mini-tool. Answers stay in your browser.</footer>
+  </div>
+
+  <script>
+    (function () {
+      var STATES = [
+        ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"],
+        ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "District of Columbia"], ["FL", "Florida"],
+        ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"],
+        ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"],
+        ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"],
+        ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"],
+        ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"],
+        ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"],
+        ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"],
+        ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"],
+        ["WY", "Wyoming"]
+      ];
+      var STATUTORY = { AZ: 1, CA: 1, FL: 1, GA: 1, MA: 1, MI: 1, MS: 1, MO: 1, NV: 1, TX: 1, UT: 1, WY: 1 };
+
+      var select = document.getElementById("state");
+      STATES.forEach(function (pair) {
+        var option = document.createElement("option");
+        option.value = pair[0];
+        option.textContent = pair[1] + " (" + pair[0] + ")";
+        select.appendChild(option);
+      });
+
+      function selected(name) {
+        var el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : "";
+      }
+
+      function update() {
+        var payment = selected("payment");
+        var cleared = selected("cleared");
+        var state = select.value;
+        var result = document.getElementById("result");
+        var hint = document.getElementById("chooser-hint");
+        if (!payment || !cleared || !state) {
+          result.classList.add("hidden");
+          hint.classList.remove("hidden");
+          return;
+        }
+        hint.classList.add("hidden");
+
+        var condition = cleared === "yes" ? "Unconditional" : "Conditional";
+        var stage = payment === "final" ? "Final" : "Progress";
+        var title = condition + " " + stage + " Waiver";
+        var explanation;
+        if (cleared === "yes" && payment === "progress") {
+          explanation = "The progress payment has cleared, so an unconditional progress waiver is the usual fit. It takes effect when signed and releases lien rights for that progress amount only.";
+        } else if (cleared === "yes" && payment === "final") {
+          explanation = "The final payment has cleared, so an unconditional final waiver is the usual fit. It takes effect when signed and is used to close out remaining lien rights for that claimant.";
+        } else if (cleared !== "yes" && payment === "progress") {
+          explanation = "The progress payment has not cleared yet, so a conditional progress waiver is the safer fit. It takes effect only after the payment actually clears the bank.";
+        } else {
+          explanation = "The final payment has not cleared yet, so a conditional final waiver is the safer fit. It takes effect only after the final funds actually clear the bank.";
+        }
+
+        var stateName = select.options[select.selectedIndex].textContent;
+        var statutoryNote;
+        var badgeWrap = document.getElementById("badge-wrap");
+        if (STATUTORY[state]) {
+          badgeWrap.innerHTML = '<span class="badge">Statutory-form state</span>';
+          statutoryNote = stateName + " is a statutory-form state. Use the prescribed waiver language for this state rather than a generic template.";
+        } else {
+          badgeWrap.innerHTML = "";
+          statutoryNote = stateName + " is not flagged here as one of the 12 statutory-form states. Still confirm contract, lender, and local form requirements before signing.";
+        }
+
+        document.getElementById("waiver-type").textContent = title;
+        document.getElementById("explanation").textContent = explanation;
+        document.getElementById("statutory-note").textContent = statutoryNote;
+        result.classList.remove("hidden");
+      }
+
+      document.querySelectorAll('input[name="payment"], input[name="cleared"]').forEach(function (el) {
+        el.addEventListener("change", update);
+      });
+      select.addEventListener("change", update);
+    })();
+  </script>
+</body>
+</html>
