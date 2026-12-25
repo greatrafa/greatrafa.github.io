@@ -3,34 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Backflow Test Due Date &amp; Renewal Calculator (Free) | BackflowCert AI</title>
-  <meta name="description" content="Calculate your next annual backflow preventer test due date, 335-day renewal reminder date, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.">
+  <title>Backflow Test Due Date Calculator (Free): Next Test &amp; Reminders</title>
+  <meta name="description" content="Enter the last backflow test date to get the next due date, a 30-day reminder, a 60-day outreach date, and a customer reminder you can copy. Free for testers.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://greatrafa.github.io/backflow-test-due-date-calculator/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="BackflowCert AI">
-  <meta property="og:title" content="Backflow Test Due Date &amp; Renewal Calculator (Free) | BackflowCert AI">
-  <meta property="og:description" content="Calculate your next annual backflow preventer test due date, 335-day renewal reminder date, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.">
+  <meta property="og:site_name" content="LPJ Labs">
+  <meta property="og:title" content="Backflow Test Due Date Calculator (Free): Next Test &amp; Reminders">
+  <meta property="og:description" content="Enter the last backflow test date to get the next due date, a 30-day reminder, a 60-day outreach date, and a customer reminder you can copy. Free for testers.">
   <meta property="og:url" content="https://greatrafa.github.io/backflow-test-due-date-calculator/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Backflow Test Due Date &amp; Renewal Calculator (Free) | BackflowCert AI">
-  <meta name="twitter:description" content="Calculate the next backflow test due date, 335-day reminder, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.">
+  <meta name="twitter:title" content="Backflow Test Due Date Calculator (Free): Next Test &amp; Reminders">
+  <meta name="twitter:description" content="Enter the last backflow test date to get the next due date, a 30-day reminder, a 60-day outreach date, and a customer reminder you can copy. Free for testers.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Backflow Test Due Date & Renewal Calculator",
+    "name": "Backflow Test Due Date Calculator",
     "url": "https://greatrafa.github.io/backflow-test-due-date-calculator/",
-    "description": "Calculate your next annual backflow preventer test due date, 335-day renewal reminder date, and 60-day scheduling window for RPZ, DCVA, PVB, and SVB assemblies.",
+    "description": "Enter the last backflow test date to get the next due date, a 30-day reminder, a 60-day outreach date, and a customer reminder you can copy.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-24",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://greatrafa.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Backflow Test Due Date Calculator",
+        "item": "https://greatrafa.github.io/backflow-test-due-date-calculator/"
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -48,10 +79,10 @@
       },
       {
         "@type": "Question",
-        "name": "What is the 335-day reminder date?",
+        "name": "What is the 30-day reminder date?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For a 12-month cycle, day 335 is 30 days before the anniversary due date. This calculator sets the reminder 30 days before the computed due date so annual and semi-annual intervals both get a usable heads-up."
+          "text": "This calculator sets the reminder 30 days before the computed due date so annual and semi-annual intervals both get a usable heads-up. On a true 12-month cycle, that reminder falls 335 days after the last test."
         }
       },
       {
@@ -76,6 +107,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. It only estimates scheduling dates from the last test date and interval. Certified testers remain responsible for field readings, repairs, and local water-purveyor forms."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should a tester remind customers about a backflow test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many testing companies start customer outreach about 60 days before the due date, follow up around 30 days before, and confirm about 7 days before the appointment. These timings are business practice, not a universal rule, and the due date itself comes from the utility."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the due date always one year after the last test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often, but not always. A backflow preventer test is usually due once a year, most often counted from the last passing test, though some water utilities set a fixed district date or count from the date of their notice. Always confirm the deadline on the utility's notice."
         }
       }
     ]
@@ -118,7 +165,15 @@
       letter-spacing: -0.03em;
       margin: 8px 0 10px;
     }
-    .lede { color: var(--muted); margin: 0 0 20px; }
+    .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 16px; }
+    .answer {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -188,7 +243,10 @@
     details:first-of-type { border-top: 0; }
     summary { cursor: pointer; font-weight: 700; }
     footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    footer p { margin: 0 0 8px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .muted { color: var(--muted); }
     @media (max-width: 640px) {
       .grid-2, .results { grid-template-columns: 1fr; }
     }
@@ -207,7 +265,9 @@
     </div>
 
     <h1>Backflow Test Due Date &amp; Renewal Calculator</h1>
+    <p class="updated">Last updated: Dec 24, 2026</p>
     <p class="lede">Pick the last test date, assembly type, and interval to see the next due date, 30-day reminder, 60-day outreach window, and a copyable customer reminder.</p>
+    <p class="answer">A backflow preventer test is usually due once a year, most often counted from the last passing test, though some water utilities set a fixed district date or count from the date of their notice. Enter the last test date, the assembly type (RPZ, DCVA, PVB, or SVB), and the interval, and this free calculator returns the next due date, a reminder 30 days before, the date 60 days before when many testers start customer outreach, and a customer reminder you can copy. Always confirm the deadline on the utility's notice.</p>
 
     <section class="card">
       <h2>Calculate renewal dates</h2>
@@ -239,7 +299,7 @@
       <h2>Scheduling results</h2>
       <div class="results">
         <div class="stat"><span>Next test due date</span><strong id="due-date">—</strong></div>
-        <div class="stat"><span id="reminder-label">335-day reminder date</span><strong id="reminder-date">—</strong></div>
+        <div class="stat"><span id="reminder-label">30-day reminder date</span><strong id="reminder-date">—</strong></div>
         <div class="stat"><span>60-day outreach window starts</span><strong id="window-date">—</strong></div>
         <div class="stat"><span>Assembly</span><strong id="assembly-label">RPZ</strong></div>
       </div>
@@ -250,6 +310,18 @@
       <div class="row">
         <button type="button" class="ghost" id="copy-btn">Copy reminder snippet</button>
       </div>
+      <p>Need more reminder wording? See the <a href="/backflow-test-reminder-templates/">Backflow Test Reminder Templates</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <p>If the last passing test was <strong>March 10, 2026</strong> and the interval is annual, this calculator returns:</p>
+      <ul>
+        <li>Next due date: <strong>March 10, 2027</strong></li>
+        <li>60-day outreach date: <strong>January 9, 2027</strong></li>
+        <li>30-day reminder: <strong>February 8, 2027</strong></li>
+      </ul>
+      <p class="muted">Some water utilities do not count from the last test. They may assign a fixed district date, such as every assembly in a zone due by the same calendar day, or they may count from the date of their notice. Use the calculator to plan outreach, then confirm the deadline printed on the utility notice.</p>
     </section>
 
     <section class="card">
@@ -281,8 +353,8 @@
         <p>Most water purveyors require an annual test of RPZ, DCVA, PVB, and SVB assemblies. Some sites, hazards, or local rules require semi-annual testing. Always confirm the interval printed on the utility notice.</p>
       </details>
       <details>
-        <summary>What is the 335-day reminder date?</summary>
-        <p>For a 12-month cycle, day 335 is 30 days before the anniversary due date. This calculator sets the reminder 30 days before the computed due date so annual and semi-annual intervals both get a usable heads-up.</p>
+        <summary>What is the 30-day reminder date?</summary>
+        <p>This calculator sets the reminder 30 days before the computed due date so annual and semi-annual intervals both get a usable heads-up. On a true 12-month cycle, that reminder falls 335 days after the last test.</p>
       </details>
       <details>
         <summary>Why show a 60-day scheduling window?</summary>
@@ -296,9 +368,26 @@
         <summary>Does this calculator certify a passing test?</summary>
         <p>No. It only estimates scheduling dates from the last test date and interval. Certified testers remain responsible for field readings, repairs, and local water-purveyor forms.</p>
       </details>
+      <details>
+        <summary>When should a tester remind customers about a backflow test?</summary>
+        <p>Many testing companies start customer outreach about 60 days before the due date, follow up around 30 days before, and confirm about 7 days before the appointment. These timings are business practice, not a universal rule, and the due date itself comes from the utility.</p>
+      </details>
+      <details>
+        <summary>Is the due date always one year after the last test?</summary>
+        <p>Often, but not always. A backflow preventer test is usually due once a year, most often counted from the last passing test, though some water utilities set a fixed district date or count from the date of their notice. Always confirm the deadline on the utility's notice.</p>
+      </details>
     </section>
 
-    <footer>BackflowCert AI free mini-tool. Dates are calculated in your browser.</footer>
+    <footer>
+      <p><strong>BackflowCert AI by LPJ Labs</strong> · <a href="https://x.com/Lpjlabs">https://x.com/Lpjlabs</a></p>
+      <p>Dates are calculated in your browser. <a href="/">LPJ Labs hub</a> · <a href="/backflow-test-reminder-templates/">Backflow Test Reminder Templates</a></p>
+      <p>Other free tools:
+        <span class="links">
+          <a href="/big-9-allergen-checker/">Allergen checker</a>
+          <a href="/conditional-vs-unconditional-lien-waiver/">Lien waiver chooser</a>
+        </span>
+      </p>
+    </footer>
   </div>
 
   <script>
@@ -351,7 +440,7 @@
         var start = parseISODate(lastTest.value);
         assemblyLabel.textContent = assembly.value;
         var months = Number(interval.value) === 6 ? 6 : 12;
-        reminderLabel.textContent = months === 12 ? "335-day reminder date" : "30-day reminder date";
+        reminderLabel.textContent = "30-day reminder date";
         if (!start) {
           dueEl.textContent = "—";
           reminderEl.textContent = "—";

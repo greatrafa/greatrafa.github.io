@@ -3,19 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Small-Business Compliance &amp; Operations Tools</title>
-  <meta name="description" content="Free browser tools for kitchens, backflow testers, and contractors: FDA Big 9 allergen checker, backflow test due-date calculator, and conditional vs unconditional lien waiver chooser.">
+  <title>LPJ Labs Free Browser Tools: Allergen Checker, Backflow Calculator &amp; Lien Waiver</title>
+  <meta name="description" content="Free browser tools: FDA Big 9 allergen checker for food makers, backflow test due-date calculator, and conditional vs unconditional lien waiver chooser.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://greatrafa.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Free Small-Business Compliance &amp; Operations Tools">
-  <meta property="og:title" content="Free Small-Business Compliance &amp; Operations Tools">
-  <meta property="og:description" content="Three free mini-tools: FDA Big 9 allergen scanner, backflow test due-date calculator, and lien waiver chooser. No signup required.">
+  <meta property="og:site_name" content="LPJ Labs">
+  <meta property="og:title" content="LPJ Labs Free Browser Tools: Allergen Checker, Backflow Calculator &amp; Lien Waiver">
+  <meta property="og:description" content="Free browser tools: FDA Big 9 allergen checker for food makers, backflow test due-date calculator, and conditional vs unconditional lien waiver chooser.">
   <meta property="og:url" content="https://greatrafa.github.io/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Free Small-Business Compliance &amp; Operations Tools">
-  <meta name="twitter:description" content="Three free mini-tools: FDA Big 9 allergen scanner, backflow test due-date calculator, and lien waiver chooser. No signup required.">
+  <meta name="twitter:title" content="LPJ Labs Free Browser Tools: Allergen Checker, Backflow Calculator &amp; Lien Waiver">
+  <meta name="twitter:description" content="Free browser tools: FDA Big 9 allergen checker for food makers, backflow test due-date calculator, and conditional vs unconditional lien waiver chooser.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LPJ Labs Free Browser Tools",
+    "url": "https://greatrafa.github.io/",
+    "description": "Free browser tools: FDA Big 9 allergen checker for food makers, backflow test due-date calculator, and conditional vs unconditional lien waiver chooser.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "LPJ Labs free tools and guides",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FDA Big 9 Allergen Checker",
+        "url": "https://greatrafa.github.io/big-9-allergen-checker/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Backflow Test Due Date Calculator",
+        "url": "https://greatrafa.github.io/backflow-test-due-date-calculator/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Conditional vs Unconditional Lien Waiver Chooser",
+        "url": "https://greatrafa.github.io/conditional-vs-unconditional-lien-waiver/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Cottage Food Allergen Labeling Guide",
+        "url": "https://greatrafa.github.io/cottage-food-allergen-labeling/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Backflow Test Reminder Templates",
+        "url": "https://greatrafa.github.io/backflow-test-reminder-templates/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Which Lien Waiver to Send with a Pay Application",
+        "url": "https://greatrafa.github.io/lien-waiver-with-pay-application/"
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -71,11 +130,16 @@
       max-width: 42rem;
       margin: 0;
     }
+    .section-title {
+      font-size: 1.25rem;
+      margin: 8px 0 14px;
+      letter-spacing: -0.02em;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      padding: 12px 0 48px;
+      padding: 12px 0 36px;
     }
     .card {
       background: var(--card);
@@ -132,6 +196,8 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
+    footer p { margin: 0 0 8px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
     @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr; }
       header.hero { padding-top: 32px; }
@@ -145,7 +211,7 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow">Wave 1 free tools</div>
+      <div class="eyebrow">LPJ Labs — Free Browser Tools</div>
       <h1>Free Small-Business Compliance &amp; Operations Tools</h1>
       <p class="lede">Three fast, browser-only helpers for kitchens, backflow testers, and contractors. Paste, calculate, or answer a few questions — no account, no install, and no data leaves your device.</p>
     </header>
@@ -171,13 +237,47 @@
       </article>
     </section>
 
+    <section aria-labelledby="guides-heading">
+      <h2 class="section-title" id="guides-heading">Guides</h2>
+      <div class="grid">
+        <article class="card food">
+          <div class="tag">AllergenGuard guide</div>
+          <h2>Cottage Food Allergen Labeling</h2>
+          <p>How to declare the FDA Big 9 on a home-kitchen label, including hidden names and three worked labels.</p>
+          <a class="btn" href="/cottage-food-allergen-labeling/">Read the labeling guide</a>
+        </article>
+        <article class="card water">
+          <div class="tag">BackflowCert AI guide</div>
+          <h2>Backflow Test Reminder Templates</h2>
+          <p>Copy-ready 60-day, 30-day, 7-day, overdue, and failed-test emails and texts, with send dates worked out.</p>
+          <a class="btn" href="/backflow-test-reminder-templates/">Read the reminder templates</a>
+        </article>
+        <article class="card lien">
+          <div class="tag">LienWaiver Autopilot guide</div>
+          <h2>Lien Waiver with a Pay Application</h2>
+          <p>Which waiver to send with a pay app, when it takes effect, and how to check the through date.</p>
+          <a class="btn" href="/lien-waiver-with-pay-application/">Read the pay-app guide</a>
+        </article>
+      </div>
+    </section>
+
     <section class="note">
-      <h2>Built for Google-indexable, on-device use</h2>
+      <h2>Private by design: nothing leaves your browser</h2>
       <p>Each tool runs entirely in the browser with plain HTML, CSS, and JavaScript. Results are kitchen, scheduling, or drafting estimates — not lab analysis, utility certification, or legal advice.</p>
     </section>
   </div>
   <footer>
-    <div class="wrap">Free tools for small-business operators. Estimates only — confirm requirements with your lab, water purveyor, or counsel.</div>
+    <div class="wrap">
+      <p><strong>LPJ Labs</strong> · <a href="https://x.com/Lpjlabs">https://x.com/Lpjlabs</a></p>
+      <p>Free tools for small-business operators. Estimates only — confirm requirements with your lab, water purveyor, or counsel.</p>
+      <p>Other free tools:
+        <span class="links">
+          <a href="/big-9-allergen-checker/">Allergen checker</a>
+          <a href="/backflow-test-due-date-calculator/">Backflow calculator</a>
+          <a href="/conditional-vs-unconditional-lien-waiver/">Lien waiver chooser</a>
+        </span>
+      </p>
+    </div>
   </footer>
 </body>
 </html>
