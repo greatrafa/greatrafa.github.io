@@ -3,34 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FDA Big 9 Allergen Checker: Free Ingredient Scanner | AllergenGuard</title>
-  <meta name="description" content="Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens (milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy, sesame) and common derivatives.">
+  <title>FDA Big 9 Allergen Checker: Free Ingredient List Scanner</title>
+  <meta name="description" content="Paste a recipe or ingredient list to flag the FDA Big 9 allergens, including sesame and hidden names like tahini and casein, and draft a &quot;Contains:&quot; statement.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://greatrafa.github.io/big-9-allergen-checker/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AllergenGuard">
-  <meta property="og:title" content="FDA Big 9 Allergen Checker: Free Ingredient Scanner | AllergenGuard">
-  <meta property="og:description" content="Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens (milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy, sesame) and common derivatives.">
+  <meta property="og:site_name" content="LPJ Labs">
+  <meta property="og:title" content="FDA Big 9 Allergen Checker: Free Ingredient List Scanner">
+  <meta property="og:description" content="Paste a recipe or ingredient list to flag the FDA Big 9 allergens, including sesame and hidden names like tahini and casein, and draft a &quot;Contains:&quot; statement.">
   <meta property="og:url" content="https://greatrafa.github.io/big-9-allergen-checker/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="FDA Big 9 Allergen Checker: Free Ingredient Scanner | AllergenGuard">
-  <meta name="twitter:description" content="Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens and common derivatives.">
+  <meta name="twitter:title" content="FDA Big 9 Allergen Checker: Free Ingredient List Scanner">
+  <meta name="twitter:description" content="Paste a recipe or ingredient list to flag the FDA Big 9 allergens, including sesame and hidden names like tahini and casein, and draft a &quot;Contains:&quot; statement.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "FDA Big 9 Allergen Checker",
     "url": "https://greatrafa.github.io/big-9-allergen-checker/",
-    "description": "Paste any recipe or ingredient list to instantly flag all FDA Big 9 food allergens and common derivatives.",
+    "description": "Paste a recipe or ingredient list to flag the FDA Big 9 allergens, including sesame and hidden names like tahini and casein, and draft a Contains statement.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-24",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://greatrafa.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "FDA Big 9 Allergen Checker",
+        "item": "https://greatrafa.github.io/big-9-allergen-checker/"
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -77,6 +108,22 @@
           "@type": "Answer",
           "text": "Treat the Contains draft as a starting point only. Packaged food labeling, cottage food rules, and advisory statements vary by product and state. Generate a full Nutrition Facts label and review it before printing."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Do cottage food labels have to list allergens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In most states, yes. State cottage food laws commonly require labels to identify major food allergens as specified in federal labeling requirements, which are the FDA Big 9: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. Exact wording and placement vary by state, so verify with your state agriculture or health department."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between 'Contains' and 'May contain'?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Contains statement declares major allergens that are present as ingredients in the food. A May contain statement is a voluntary advisory about possible cross-contact during production. May contain does not replace declaring allergens that are actually in the recipe."
+        }
       }
     ]
   }
@@ -121,7 +168,15 @@
       letter-spacing: -0.03em;
       margin: 8px 0 10px;
     }
-    .lede { color: var(--muted); margin: 0 0 20px; }
+    .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 16px; }
+    .answer {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -211,6 +266,8 @@
     details:first-of-type { border-top: 0; }
     summary { cursor: pointer; font-weight: 700; }
     footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    footer p { margin: 0 0 8px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
     .hidden { display: none; }
     @media (max-width: 375px) {
       .wrap { width: calc(100% - 24px); }
@@ -227,7 +284,9 @@
     </div>
 
     <h1>FDA Big 9 Allergen Checker</h1>
+    <p class="updated">Last updated: Dec 24, 2026</p>
     <p class="lede">Paste a recipe or ingredient list to flag the FDA Big 9 allergens and common derivatives. Matching terms are highlighted, and you get a copyable Contains statement draft.</p>
+    <p class="answer">The FDA Big 9 major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. Sesame became the ninth under the FASTER Act, for foods introduced into interstate commerce on or after January 1, 2023. This free checker scans a pasted recipe or ingredient list for those nine allergens and common other names, such as casein and whey for milk or tahini for sesame, highlights each match, and drafts a "Contains:" statement you can review before labeling.</p>
 
     <section class="card" aria-labelledby="tool-heading">
       <h2 id="tool-heading">Scan an ingredient list</h2>
@@ -249,6 +308,14 @@
       <div class="row">
         <button type="button" class="ghost" id="copy-btn">Copy Contains statement</button>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <p>Paste <code>whole wheat flour, butter, eggs, soy lecithin, tahini</code> and this checker flags wheat, milk, eggs, soy, and sesame. The draft statement is:</p>
+      <p><strong>Contains: milk, eggs, wheat, soy, sesame.</strong></p>
+      <p class="muted">That output follows the scanner’s group order. Hidden names such as butter (milk), soy lecithin (soy), and tahini (sesame) are included. Always review the draft against the actual recipe and supplier statements.</p>
+      <p>Labeling cottage food? Read the <a href="/cottage-food-allergen-labeling/">Cottage Food Allergen Labeling Guide</a>.</p>
     </section>
 
     <section class="card">
@@ -299,9 +366,26 @@
         <summary>Can I use the Contains statement on a packaged food label?</summary>
         <p>Treat the Contains draft as a starting point only. Packaged food labeling, cottage food rules, and advisory statements vary by product and state. Generate a full Nutrition Facts label and review it before printing.</p>
       </details>
+      <details>
+        <summary>Do cottage food labels have to list allergens?</summary>
+        <p>In most states, yes. State cottage food laws commonly require labels to identify major food allergens as specified in federal labeling requirements, which are the FDA Big 9: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. Exact wording and placement vary by state, so verify with your state agriculture or health department.</p>
+      </details>
+      <details>
+        <summary>What is the difference between 'Contains' and 'May contain'?</summary>
+        <p>A Contains statement declares major allergens that are present as ingredients in the food. A May contain statement is a voluntary advisory about possible cross-contact during production. May contain does not replace declaring allergens that are actually in the recipe.</p>
+      </details>
     </section>
 
-    <footer>AllergenGuard free mini-tool. Results stay in your browser.</footer>
+    <footer>
+      <p><strong>AllergenGuard by LPJ Labs</strong> · <a href="https://x.com/Lpjlabs">https://x.com/Lpjlabs</a></p>
+      <p>Results stay in your browser. <a href="/">LPJ Labs hub</a> · <a href="/cottage-food-allergen-labeling/">Cottage Food Allergen Labeling Guide</a></p>
+      <p>Other free tools:
+        <span class="links">
+          <a href="/backflow-test-due-date-calculator/">Backflow test due date calculator</a>
+          <a href="/conditional-vs-unconditional-lien-waiver/">Lien waiver chooser</a>
+        </span>
+      </p>
+    </footer>
   </div>
 
   <script>
