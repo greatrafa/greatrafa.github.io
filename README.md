@@ -11,6 +11,11 @@ Static GitHub Pages site for LPJ Labs free browser tools and guides:
 - [COI Expiration Checker](https://greatrafa.github.io/coi-expiration-checker/)
 - [DOT Driver Qualification File Checklist](https://greatrafa.github.io/dot-driver-qualification-file-checklist/)
 - [New Bar and Restaurant Opening Leads](https://greatrafa.github.io/new-bar-restaurant-opening-leads/)
+- [Cottage Food Laws by State](https://greatrafa.github.io/cottage-food-laws/)
+- [Texas Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/texas/)
+- [Michigan Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/michigan/)
+- [Indiana Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/indiana/)
+- [New York Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/new-york/)
 
 Served from the repository root at [https://greatrafa.github.io/](https://greatrafa.github.io/). No build step.
 
