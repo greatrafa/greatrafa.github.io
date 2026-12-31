@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOT Driver Qualification File Checklist &amp; Expiration Tracker</title>
+  <meta name="description" content="Free DQ file checklist for small fleets: employment application, MVR, medical card, road test or CDL equivalent, previous-employer inquiries, and annual review due dates.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/dot-driver-qualification-file-checklist/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LPJ Labs">
+  <meta property="og:title" content="DOT Driver Qualification File Checklist &amp; Expiration Tracker">
+  <meta property="og:description" content="Free DQ file checklist for small fleets: employment application, MVR, medical card, road test or CDL equivalent, previous-employer inquiries, and annual review due dates.">
+  <meta property="og:url" content="https://greatrafa.github.io/dot-driver-qualification-file-checklist/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DOT Driver Qualification File Checklist &amp; Expiration Tracker">
+  <meta name="twitter:description" content="Free DQ file checklist for small fleets: employment application, MVR, medical card, road test or CDL equivalent, previous-employer inquiries, and annual review due dates.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DOT Driver Qualification File Checklist and Expiration Tracker",
+    "url": "https://greatrafa.github.io/dot-driver-qualification-file-checklist/",
+    "description": "Free DQ file checklist for small fleets with due dates computed from entered dates. Cites 49 CFR 391.51. Not legal advice.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-31",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://greatrafa.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "DOT Driver Qualification File Checklist",
+        "item": "https://greatrafa.github.io/dot-driver-qualification-file-checklist/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What belongs in an FMCSA driver qualification file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "49 CFR 391.51 lists the core DQ file items: the employment application, the initial motor vehicle record from each licensing state, the road test certificate or accepted equivalent, the annual MVR, a note of the annual driving-record review, the medical examiner's certificate or required CDLIS record, any SPE certificate or medical exemption, and a note verifying the medical examiner is on the National Registry where that rule applies."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often do the annual MVR and annual review come due?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FMCSA requires the motor carrier to obtain the driver's MVR at least once every 12 months and to review the driving record at least once every 12 months. This tracker adds 12 months to the last MVR date and the last annual-review date you enter. Confirm the current rule text before you rely on a date."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long is a medical examiner's certificate good for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A medical examiner's certificate is often issued for up to 24 months, but the examiner can set a shorter period. Enter the expiration date printed on the certificate. For CDL holders, the carrier generally must keep the CDLIS MVR that shows medical certification status."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do previous-employer inquiries go in the DQ file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Previous-employer safety performance history inquiries are required by 49 CFR 391.23. The investigation history file is covered separately in 49 CFR 391.53. Many small fleets keep those records next to the DQ file. This checklist tracks them so they are not forgotten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a CDL replace the road test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under 49 CFR 391.33, a motor carrier may accept a valid CDL in place of the road test in the situations that rule describes, and must keep a copy of the license or certificate it accepted. This tracker lets you mark either a road test or a CDL equivalent."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this checklist a legal guarantee that a DQ file is complete?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a plain-language working checklist for small fleets. It is not legal advice, not an FMCSA audit, and not a guarantee that a file meets every current federal or state requirement. Read 49 CFR Part 391 and confirm with your compliance advisor."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #fff;
+      --line: #e4d7c3;
+      --accent: #9a4d12;
+      --accent-ink: #7c3d0e;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-ink); }
+    .wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 0 8px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; text-decoration: none; color: var(--ink); }
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+    }
+    .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 16px; }
+    .answer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    label { display: block; font-weight: 700; margin: 0 0 6px; }
+    .field { margin-bottom: 14px; }
+    input, select, textarea, button { font: inherit; }
+    input, select {
+      width: 100%;
+      border: 1px solid #d6c4b0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 12px;
+    }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: #f3e8d8; color: var(--accent-ink); }
+    .danger { background: #fff1f2; color: #9f1239; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .results {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: #faf6f1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+    .stat strong { display: block; font-size: 1.2rem; margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #faf6f1; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .expired { background: #fee2e2; color: #991b1b; }
+    .d30 { background: #ffedd5; color: #9a3412; }
+    .d60 { background: #fef3c7; color: #92400e; }
+    .d90 { background: #e0f2fe; color: #075985; }
+    .current { background: #dcfce7; color: #166534; }
+    .missing { background: #f3f4f6; color: #374151; }
+    .ok { background: #dcfce7; color: #166534; }
+    .muted { color: var(--muted); }
+    .cta-stack { display: grid; gap: 10px; }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    ul, ol { padding-left: 1.15rem; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    footer p { margin: 0 0 8px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .driver-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fbf8f3;
+    }
+    .driver-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .item { margin: 0 0 8px; }
+    @media (max-width: 860px) {
+      .grid-3, .results { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .results { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card { padding: 16px; }
+      button, .btn { width: 100%; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">DQ File Keeper tools</a>
+      <a href="/">All free tools</a>
+    </div>
+
+    <h1>DOT Driver Qualification File Checklist &amp; Expiration Tracker</h1>
+    <p class="updated">Last updated: Dec 31, 2026</p>
+    <p class="lede">For small fleets running about 2 to 25 trucks. Mark the usual DQ file items, enter the dates you already have, and see what is missing or coming due. Guidance only — not a legal determination.</p>
+    <p class="answer">FMCSA requires a motor carrier to keep a driver qualification file for each driver it employs. The core list is in <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-F/section-391.51">49 CFR 391.51</a>: employment application, motor vehicle record, road test or accepted equivalent, annual MVR, annual review note, and medical examiner's certificate, plus related notes and variances. This free tracker turns the dates you enter into due dates and flags missing items. It does not decide whether a driver is qualified, and it is not a substitute for reading the current rule.</p>
+
+    <section class="card" aria-labelledby="tool-heading">
+      <h2 id="tool-heading">Add a driver</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="driver-name">Driver name</label>
+          <input id="driver-name" type="text" maxlength="120" placeholder="Example: Jordan Hale" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="hire-date">Hire / first drive date</label>
+          <input id="hire-date" type="date">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="application">Employment application in file (391.21 / 391.51)</label>
+          <select id="application">
+            <option value="yes">Yes, application is in the file</option>
+            <option value="no">No / not yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cdl">License type</label>
+          <select id="cdl">
+            <option value="cdl">CDL</option>
+            <option value="noncdl">Non-CDL CMV driver</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="initial-mvr">Initial MVR received</label>
+          <input id="initial-mvr" type="date">
+        </div>
+        <div class="field">
+          <label for="road-test-type">Road test or equivalent</label>
+          <select id="road-test-type">
+            <option value="road">Road test certificate on file</option>
+            <option value="cdl">CDL accepted as equivalent</option>
+            <option value="missing">Not documented yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="road-test-date">Road test / CDL copy date</label>
+          <input id="road-test-date" type="date">
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="prev-status">Previous-employer inquiries</label>
+          <select id="prev-status">
+            <option value="done">Inquiries sent and responses filed</option>
+            <option value="pending">Sent, still waiting</option>
+            <option value="missing">Not started</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prev-date">Inquiry sent date</label>
+          <input id="prev-date" type="date">
+        </div>
+        <div class="field">
+          <label for="medical-exp">Medical certificate expiration</label>
+          <input id="medical-exp" type="date">
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="annual-mvr">Last annual MVR date</label>
+          <input id="annual-mvr" type="date">
+        </div>
+        <div class="field">
+          <label for="annual-review">Last annual review date</label>
+          <input id="annual-review" type="date">
+        </div>
+        <div class="field">
+          <label for="nrcme">National Registry note in file</label>
+          <select id="nrcme">
+            <option value="yes">Yes</option>
+            <option value="no">No / not sure</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="as-of">Check as of</label>
+        <input id="as-of" type="date">
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="add-btn">Add driver</button>
+        <button type="button" class="ghost" id="sample-btn">Load sample fleet</button>
+        <button type="button" class="ghost" id="export-btn">Export CSV</button>
+        <button type="button" class="danger" id="clear-btn">Clear list</button>
+      </div>
+      <p class="muted" id="save-note">Saved in this browser with localStorage. Nothing is uploaded.</p>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <h2>Fleet status</h2>
+      <div class="results">
+        <div class="stat"><span>Drivers</span><strong id="count-drivers">0</strong></div>
+        <div class="stat"><span>Missing items</span><strong id="count-missing">0</strong></div>
+        <div class="stat"><span>Expired / overdue</span><strong id="count-expired">0</strong></div>
+        <div class="stat"><span>Due in 30 days</span><strong id="count-30">0</strong></div>
+      </div>
+      <div id="driver-list"></div>
+      <p class="muted" id="empty-note">Add a driver or load the sample fleet to see the checklist.</p>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <p>Load the sample fleet and set <strong>Check as of</strong> to December 31, 2026.</p>
+      <ul>
+        <li><strong>Jordan Hale</strong> — hired March 10, 2026. Last annual MVR and annual review were March 10, 2026, so the next ones fall on March 10, 2027. Medical card expires August 1, 2027.</li>
+        <li><strong>Sam Ortiz</strong> — medical certificate expired December 1, 2026. Previous-employer inquiries were never started.</li>
+        <li><strong>Riley Chen</strong> — annual review was January 15, 2026, so the next review is due January 15, 2027, inside 30 days of the sample as-of date.</li>
+      </ul>
+      <p class="muted">The 12-month dates are calendar math from the dates you enter. They are a planning aid, not an FMCSA determination.</p>
+    </section>
+
+    <section class="card">
+      <div class="cta-stack">
+        <a class="btn primary" href="https://dq-file-keeper.apps.grok.bot/?utm_source=greatrafa&amp;utm_medium=free-tool&amp;utm_campaign=dot-driver-qualification-file-checklist">Keep DQ files current with DQ File Keeper →</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">Plain-language checklist only — not legal advice and not a guarantee of FMCSA or state compliance. Rules change. Read 49 CFR Part 391 and confirm with a qualified compliance advisor before you rely on a file or a due date.</p>
+
+    <section class="card">
+      <h2>DQ file items in plain language, with the FMCSA cite</h2>
+      <p>Source for the file contents: <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-F/section-391.51">49 CFR 391.51, General requirements for driver qualification files</a>. Related rules sit in the same part. This page restates them in operator language. It does not replace the regulation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>What a small fleet usually keeps</th>
+              <th>Cite</th>
+              <th>How this tracker treats the date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Employment application</td>
+              <td>The driver's application, filled out as 391.21 describes.</td>
+              <td>391.51(b)(1), 391.21</td>
+              <td>Present or missing. No expiration date.</td>
+            </tr>
+            <tr>
+              <td>Initial MVR</td>
+              <td>Driving record from each state where the driver is or was licensed, obtained at hire.</td>
+              <td>391.51(b)(2), 391.23(a)(1)</td>
+              <td>Missing if no date. Inquiry timing is tied to hire; the copy belongs in the file.</td>
+            </tr>
+            <tr>
+              <td>Road test or CDL equivalent</td>
+              <td>Road test certificate, or a copy of the CDL the carrier accepted instead, where 391.33 allows it.</td>
+              <td>391.51(b)(3), 391.31, 391.33</td>
+              <td>Present or missing.</td>
+            </tr>
+            <tr>
+              <td>Previous-employer inquiries</td>
+              <td>Safety performance history from DOT-regulated employers in the prior 3 years. Often kept in the investigation history file next to the DQ file.</td>
+              <td>391.23, 391.53</td>
+              <td>Done, waiting, or not started. If a hire date is entered, a 30-day inquiry window is shown as a planning date from 391.23.</td>
+            </tr>
+            <tr>
+              <td>Annual MVR</td>
+              <td>Updated MVR pulled at least once every 12 months.</td>
+              <td>391.51(b)(4), 391.25(a)</td>
+              <td>Next due = last annual MVR date plus 12 months.</td>
+            </tr>
+            <tr>
+              <td>Annual review of driving record</td>
+              <td>A note with the reviewer's name and the review date, after looking at the MVR.</td>
+              <td>391.51(b)(5), 391.25(c)</td>
+              <td>Next due = last annual review date plus 12 months.</td>
+            </tr>
+            <tr>
+              <td>Medical examiner's certificate</td>
+              <td>Copy of the medical card, or for CDL holders the CDLIS MVR that shows medical status. The examiner may set a period shorter than 24 months.</td>
+              <td>391.51(b)(6), 391.43</td>
+              <td>Uses the expiration date you enter from the certificate.</td>
+            </tr>
+            <tr>
+              <td>National Registry note</td>
+              <td>A note that the medical examiner was checked against the National Registry, where the current rule still requires that note.</td>
+              <td>391.51(b)(8), 391.23(m)</td>
+              <td>Present or missing. Confirm whether the note still applies to your CDL or non-CDL driver.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>391.51 also covers Skill Performance Evaluation certificates and medical exemptions when they apply, and it sets retention: keep the file while the driver is employed and for three years after. Some annual records may come out of the file three years after they were executed. Read the current text for the exact retention lines.</p>
+      <p>If a medical card expires, treat the driver as not medically certified until a current certificate or required CDLIS record is in the file. Do not dispatch on a guess.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>What belongs in an FMCSA driver qualification file?</summary>
+        <p>49 CFR 391.51 lists the core DQ file items: the employment application, the initial motor vehicle record from each licensing state, the road test certificate or accepted equivalent, the annual MVR, a note of the annual driving-record review, the medical examiner's certificate or required CDLIS record, any SPE certificate or medical exemption, and a note verifying the medical examiner is on the National Registry where that rule applies.</p>
+      </details>
+      <details>
+        <summary>How often do the annual MVR and annual review come due?</summary>
+        <p>FMCSA requires the motor carrier to obtain the driver's MVR at least once every 12 months and to review the driving record at least once every 12 months. This tracker adds 12 months to the last MVR date and the last annual-review date you enter. Confirm the current rule text before you rely on a date.</p>
+      </details>
+      <details>
+        <summary>How long is a medical examiner's certificate good for?</summary>
+        <p>A medical examiner's certificate is often issued for up to 24 months, but the examiner can set a shorter period. Enter the expiration date printed on the certificate. For CDL holders, the carrier generally must keep the CDLIS MVR that shows medical certification status.</p>
+      </details>
+      <details>
+        <summary>Do previous-employer inquiries go in the DQ file?</summary>
+        <p>Previous-employer safety performance history inquiries are required by 49 CFR 391.23. The investigation history file is covered separately in 49 CFR 391.53. Many small fleets keep those records next to the DQ file. This checklist tracks them so they are not forgotten.</p>
+      </details>
+      <details>
+        <summary>Does a CDL replace the road test?</summary>
+        <p>Under 49 CFR 391.33, a motor carrier may accept a valid CDL in place of the road test in the situations that rule describes, and must keep a copy of the license or certificate it accepted. This tracker lets you mark either a road test or a CDL equivalent.</p>
+      </details>
+      <details>
+        <summary>Is this checklist a legal guarantee that a DQ file is complete?</summary>
+        <p>No. This is a plain-language working checklist for small fleets. It is not legal advice, not an FMCSA audit, and not a guarantee that a file meets every current federal or state requirement. Read 49 CFR Part 391 and confirm with your compliance advisor.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p><strong>DQ File Keeper by LPJ Labs</strong> · <a href="https://x.com/Lpjlabs">https://x.com/Lpjlabs</a></p>
+      <p>Dates stay in your browser. <a href="/">LPJ Labs hub</a> · Source: <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-F/section-391.51">49 CFR 391.51</a></p>
+      <p>Other free tools:
+        <span class="links">
+          <a href="/coi-expiration-checker/">COI expiration checker</a>
+          <a href="/new-bar-restaurant-opening-leads/">Opening leads guide</a>
+          <a href="/backflow-test-due-date-calculator/">Backflow calculator</a>
+        </span>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "lpj-dq-file-checklist-v1";
+      var drivers = [];
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function toISODate(date) {
+        return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+      }
+
+      function parseISODate(value) {
+        var parts = String(value || "").split("-").map(Number);
+        if (parts.length !== 3 || parts.some(function (n) { return !n && n !== 0; })) return null;
+        var date = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+        return date;
+      }
+
+      function addMonths(date, months) {
+        var year = date.getFullYear();
+        var month = date.getMonth() + months;
+        var day = date.getDate();
+        var result = new Date(year, month, 1);
+        var lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+        result.setDate(Math.min(day, lastDay));
+        return result;
+      }
+
+      function addDays(date, days) {
+        var result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        result.setDate(result.getDate() + days);
+        return result;
+      }
+
+      function daysBetween(from, to) {
+        var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+        var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+        return Math.round((b - a) / 86400000);
+      }
+
+      function formatLong(date) {
+        return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+
+      function statusForDate(date, asOf) {
+        if (!date) return { key: "missing", label: "Missing date", days: null };
+        var days = daysBetween(asOf, date);
+        if (days < 0) return { key: "expired", label: "Expired / overdue", days: days };
+        if (days <= 30) return { key: "d30", label: "Due in 30 days", days: days };
+        if (days <= 60) return { key: "d60", label: "Due in 60 days", days: days };
+        if (days <= 90) return { key: "d90", label: "Due in 90 days", days: days };
+        return { key: "current", label: "Current", days: days };
+      }
+
+      function asOfDate() {
+        return parseISODate(document.getElementById("as-of").value) || new Date();
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            asOf: document.getElementById("as-of").value,
+            drivers: drivers
+          }));
+        } catch (err) {
+          document.getElementById("save-note").textContent = "This browser blocked localStorage, so the list will not survive a reload.";
+        }
+      }
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && Array.isArray(data.drivers)) drivers = data.drivers;
+          if (data && data.asOf) document.getElementById("as-of").value = data.asOf;
+        } catch (err) {}
+      }
+
+      function sampleDrivers() {
+        return [
+          {
+            id: "d1", name: "Jordan Hale", hire: "2026-03-10", application: "yes", cdl: "cdl",
+            initialMvr: "2026-03-12", roadType: "cdl", roadDate: "2026-03-10",
+            prevStatus: "done", prevDate: "2026-03-11", medicalExp: "2027-08-01",
+            annualMvr: "2026-03-10", annualReview: "2026-03-10", nrcme: "yes"
+          },
+          {
+            id: "d2", name: "Sam Ortiz", hire: "2026-06-01", application: "yes", cdl: "cdl",
+            initialMvr: "2026-06-03", roadType: "cdl", roadDate: "2026-06-01",
+            prevStatus: "missing", prevDate: "", medicalExp: "2026-12-01",
+            annualMvr: "2026-06-01", annualReview: "2026-06-01", nrcme: "yes"
+          },
+          {
+            id: "d3", name: "Riley Chen", hire: "2025-01-15", application: "yes", cdl: "noncdl",
+            initialMvr: "2025-01-16", roadType: "road", roadDate: "2025-01-14",
+            prevStatus: "done", prevDate: "2025-01-20", medicalExp: "2027-04-01",
+            annualMvr: "2026-01-15", annualReview: "2026-01-15", nrcme: "yes"
+          }
+        ];
+      }
+
+      function itemsFor(driver, asOf) {
+        var items = [];
+        items.push({
+          name: "Employment application",
+          status: driver.application === "yes" ? { key: "ok", label: "In file" } : { key: "missing", label: "Missing" },
+          detail: "391.51(b)(1)"
+        });
+
+        var initial = parseISODate(driver.initialMvr);
+        items.push({
+          name: "Initial MVR",
+          status: initial ? { key: "ok", label: "Received " + formatLong(initial) } : { key: "missing", label: "Missing" },
+          detail: "391.51(b)(2)"
+        });
+
+        var roadOk = driver.roadType === "road" || driver.roadType === "cdl";
+        items.push({
+          name: "Road test or CDL equivalent",
+          status: roadOk ? { key: "ok", label: driver.roadType === "cdl" ? "CDL equivalent noted" : "Road test on file" } : { key: "missing", label: "Missing" },
+          detail: "391.51(b)(3)"
+        });
+
+        var hire = parseISODate(driver.hire);
+        var inquiryDue = hire ? addDays(hire, 30) : null;
+        var prevStatus;
+        if (driver.prevStatus === "done") prevStatus = { key: "ok", label: "Filed" };
+        else if (driver.prevStatus === "pending") prevStatus = { key: "d30", label: "Waiting on responses" };
+        else prevStatus = { key: "missing", label: "Not started" };
+        if (driver.prevStatus !== "done" && inquiryDue) {
+          var inquiryState = statusForDate(inquiryDue, asOf);
+          if (inquiryState.key === "expired") prevStatus = { key: "expired", label: "Inquiry window passed" };
+        }
+        items.push({
+          name: "Previous-employer inquiries",
+          status: prevStatus,
+          detail: inquiryDue ? "Planning date " + formatLong(inquiryDue) + " (hire + 30 days)" : "391.23 / 391.53"
+        });
+
+        var annualMvr = parseISODate(driver.annualMvr);
+        var nextMvr = annualMvr ? addMonths(annualMvr, 12) : null;
+        var mvrStatus = nextMvr ? statusForDate(nextMvr, asOf) : { key: "missing", label: "Missing last MVR date" };
+        items.push({
+          name: "Annual MVR",
+          status: mvrStatus,
+          detail: nextMvr ? "Next due " + formatLong(nextMvr) : "391.25(a)"
+        });
+
+        var annualReview = parseISODate(driver.annualReview);
+        var nextReview = annualReview ? addMonths(annualReview, 12) : null;
+        var reviewStatus = nextReview ? statusForDate(nextReview, asOf) : { key: "missing", label: "Missing last review date" };
+        items.push({
+          name: "Annual review of driving record",
+          status: reviewStatus,
+          detail: nextReview ? "Next due " + formatLong(nextReview) : "391.25(c)"
+        });
+
+        var medical = parseISODate(driver.medicalExp);
+        var medStatus = medical ? statusForDate(medical, asOf) : { key: "missing", label: "Missing expiration" };
+        items.push({
+          name: "Medical examiner's certificate",
+          status: medStatus,
+          detail: medical ? "Expires " + formatLong(medical) : "391.43 / 391.51(b)(6)"
+        });
+
+        items.push({
+          name: "National Registry note",
+          status: driver.nrcme === "yes" ? { key: "ok", label: "In file" } : { key: "missing", label: "Missing / not sure" },
+          detail: "391.51(b)(8) — confirm current applicability"
+        });
+
+        return items;
+      }
+
+      function render() {
+        var asOf = asOfDate();
+        var list = document.getElementById("driver-list");
+        var empty = document.getElementById("empty-note");
+        list.innerHTML = "";
+        var missing = 0;
+        var expired = 0;
+        var due30 = 0;
+
+        drivers.forEach(function (driver) {
+          var items = itemsFor(driver, asOf);
+          items.forEach(function (item) {
+            if (item.status.key === "missing") missing += 1;
+            if (item.status.key === "expired") expired += 1;
+            if (item.status.key === "d30") due30 += 1;
+          });
+          var card = document.createElement("div");
+          card.className = "driver-card";
+          var html = "<div class=\"driver-head\"><strong>" + escapeHtml(driver.name) +
+            "</strong><button type=\"button\" class=\"danger\" data-remove=\"" + escapeHtml(driver.id) +
+            "\">Remove</button></div>";
+          items.forEach(function (item) {
+            html += "<p class=\"item\"><strong>" + escapeHtml(item.name) + ":</strong> <span class=\"badge " +
+              item.status.key + "\">" + escapeHtml(item.status.label) + "</span> <span class=\"muted\">" +
+              escapeHtml(item.detail) + "</span></p>";
+          });
+          card.innerHTML = html;
+          list.appendChild(card);
+        });
+
+        document.getElementById("count-drivers").textContent = String(drivers.length);
+        document.getElementById("count-missing").textContent = String(missing);
+        document.getElementById("count-expired").textContent = String(expired);
+        document.getElementById("count-30").textContent = String(due30);
+        empty.hidden = drivers.length > 0;
+      }
+
+      function csvEscape(value) {
+        var text = String(value == null ? "" : value);
+        if (/[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+        return text;
+      }
+
+      function exportCsv() {
+        var asOf = asOfDate();
+        var rows = [["Driver", "Item", "Status", "Detail"]];
+        drivers.forEach(function (driver) {
+          itemsFor(driver, asOf).forEach(function (item) {
+            rows.push([driver.name, item.name, item.status.label, item.detail]);
+          });
+        });
+        var csv = rows.map(function (row) { return row.map(csvEscape).join(","); }).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "dot-dq-file-checklist.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("as-of").value = toISODate(new Date());
+      load();
+      if (!document.getElementById("as-of").value) {
+        document.getElementById("as-of").value = toISODate(new Date());
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () {
+        var name = document.getElementById("driver-name").value.trim();
+        if (!name) {
+          document.getElementById("driver-name").focus();
+          return;
+        }
+        drivers.push({
+          id: "d" + Date.now() + Math.random().toString(16).slice(2),
+          name: name,
+          hire: document.getElementById("hire-date").value,
+          application: document.getElementById("application").value,
+          cdl: document.getElementById("cdl").value,
+          initialMvr: document.getElementById("initial-mvr").value,
+          roadType: document.getElementById("road-test-type").value,
+          roadDate: document.getElementById("road-test-date").value,
+          prevStatus: document.getElementById("prev-status").value,
+          prevDate: document.getElementById("prev-date").value,
+          medicalExp: document.getElementById("medical-exp").value,
+          annualMvr: document.getElementById("annual-mvr").value,
+          annualReview: document.getElementById("annual-review").value,
+          nrcme: document.getElementById("nrcme").value
+        });
+        document.getElementById("driver-name").value = "";
+        save();
+        render();
+      });
+
+      document.getElementById("sample-btn").addEventListener("click", function () {
+        drivers = sampleDrivers();
+        document.getElementById("as-of").value = "2026-12-31";
+        save();
+        render();
+      });
+      document.getElementById("clear-btn").addEventListener("click", function () {
+        drivers = [];
+        save();
+        render();
+      });
+      document.getElementById("export-btn").addEventListener("click", exportCsv);
+      document.getElementById("as-of").addEventListener("change", function () {
+        save();
+        render();
+      });
+      document.getElementById("driver-list").addEventListener("click", function (event) {
+        var id = event.target && event.target.getAttribute("data-remove");
+        if (!id) return;
+        drivers = drivers.filter(function (driver) { return driver.id !== id; });
+        save();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
