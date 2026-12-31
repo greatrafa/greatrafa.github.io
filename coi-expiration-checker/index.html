@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COI Expiration Checker: Free GL, Workers' Comp &amp; Auto Tracker</title>
+  <meta name="description" content="Enter subcontractors and vendors with GL, workers' comp, and auto expiration dates. See what is expired or due in 30, 60, or 90 days. Free, browser-only, CSV export.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/coi-expiration-checker/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LPJ Labs">
+  <meta property="og:title" content="COI Expiration Checker: Free GL, Workers' Comp &amp; Auto Tracker">
+  <meta property="og:description" content="Enter subcontractors and vendors with GL, workers' comp, and auto expiration dates. See what is expired or due in 30, 60, or 90 days. Free, browser-only, CSV export.">
+  <meta property="og:url" content="https://greatrafa.github.io/coi-expiration-checker/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="COI Expiration Checker: Free GL, Workers' Comp &amp; Auto Tracker">
+  <meta name="twitter:description" content="Enter subcontractors and vendors with GL, workers' comp, and auto expiration dates. See what is expired or due in 30, 60, or 90 days. Free, browser-only, CSV export.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "COI Expiration Checker",
+    "url": "https://greatrafa.github.io/coi-expiration-checker/",
+    "description": "Enter subcontractors and vendors with GL, workers' comp, and auto expiration dates. See what is expired or due in 30, 60, or 90 days.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-31",
+    "publisher": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "LPJ Labs",
+      "url": "https://greatrafa.github.io/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://greatrafa.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "COI Expiration Checker",
+        "item": "https://greatrafa.github.io/coi-expiration-checker/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does this COI expiration checker track?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It tracks three common certificate lines for each subcontractor or vendor: general liability, workers' compensation, and auto. You enter the expiration date printed on the certificate, and the checker marks each line as expired, expiring in 30, 60, or 90 days, or current."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a current expiration date mean the certificate is acceptable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A date that has not passed only means the policy term on the certificate has not ended. Limits, additional insured wording, waiver of subrogation, and whether the named insured matches the vendor still have to be checked against the contract."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is the vendor list stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The list stays in this browser. The page can save it in localStorage on your device so it is still there if you reload. Nothing is sent to a server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export the results?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use Export CSV to download the current list with each policy date, days remaining, and status. Open the file in a spreadsheet if you need to share it internally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I use the 30, 60, and 90 day windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many GCs and property managers start asking for a renewal certificate about 30 to 60 days before expiration, and some start at 90 days for vendors who are slow to respond. Those windows are a working habit, not a legal deadline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this insurance or legal advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a date tracker for operators. Confirm coverage, endorsements, and contract insurance requirements with the certificate, the policy, and your broker or counsel."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #eef4f3;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #fff;
+      --line: #d3e0dc;
+      --accent: #0f5f6b;
+      --accent-ink: #0b4650;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-ink); }
+    .wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 0 8px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; text-decoration: none; color: var(--ink); }
+    h1 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+    }
+    .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 16px; }
+    .answer {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    label { display: block; font-weight: 700; margin: 0 0 6px; min-height: 1.4em; }
+    .field { margin-bottom: 14px; }
+    input, select, textarea, button { font: inherit; }
+    input, select {
+      width: 100%;
+      border: 1px solid #b7cdc8;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .grid-2, .grid-4 {
+      display: grid;
+      gap: 12px;
+    }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: #e6f3f4; color: var(--accent-ink); }
+    .secondary { background: #1c2430; color: #fff; }
+    .danger { background: #fff1f2; color: #9f1239; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .results {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: #f4faf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+    .stat strong { display: block; font-size: 1.2rem; margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #f4faf9; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .expired { background: #fee2e2; color: #991b1b; }
+    .d30 { background: #ffedd5; color: #9a3412; }
+    .d60 { background: #fef3c7; color: #92400e; }
+    .d90 { background: #e0f2fe; color: #075985; }
+    .current { background: #dcfce7; color: #166534; }
+    .missing { background: #f3f4f6; color: #374151; }
+    .muted { color: var(--muted); }
+    .cta-stack { display: grid; gap: 10px; }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    h3 { font-size: 1.02rem; margin: 16px 0 6px; }
+    ul { padding-left: 1.15rem; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    footer p { margin: 0 0 8px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .vendor-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #f8fbfb;
+    }
+    .vendor-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 860px) {
+      .grid-4, .results { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-4, .results { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card { padding: 16px; }
+      button, .btn { width: 100%; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">COI-Chaser tools</a>
+      <a href="/">All free tools</a>
+    </div>
+
+    <h1>COI Expiration Checker</h1>
+    <p class="updated">Last updated: Dec 31, 2026</p>
+    <p class="lede">Add subcontractors and vendors, enter GL, workers' comp, and auto expiration dates from the certificate, and see what is expired or coming due. The list stays in this browser.</p>
+    <p class="answer">A certificate of insurance is only useful if someone is watching the expiration dates. Enter each subcontractor or vendor with the general liability, workers' compensation, and auto expiration dates printed on the COI. This free checker marks each line as expired, expiring in 30 days, 60 days, or 90 days, or current, and can export the list as CSV. It does not read the certificate file, check limits, or confirm additional insured wording.</p>
+
+    <section class="card" aria-labelledby="tool-heading">
+      <h2 id="tool-heading">Add a subcontractor or vendor</h2>
+      <div class="field">
+        <label for="vendor-name">Vendor or subcontractor name</label>
+        <input id="vendor-name" type="text" maxlength="120" placeholder="Example: Northline Electric LLC" autocomplete="organization">
+      </div>
+      <div class="grid-4">
+        <div class="field">
+          <label for="gl-date">GL expiration</label>
+          <input id="gl-date" type="date">
+        </div>
+        <div class="field">
+          <label for="wc-date">Workers' comp</label>
+          <input id="wc-date" type="date">
+        </div>
+        <div class="field">
+          <label for="auto-date">Auto expiration</label>
+          <input id="auto-date" type="date">
+        </div>
+        <div class="field">
+          <label for="as-of">Check as of</label>
+          <input id="as-of" type="date">
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="add-btn">Add vendor</button>
+        <button type="button" class="ghost" id="sample-btn">Load sample list</button>
+        <button type="button" class="ghost" id="export-btn">Export CSV</button>
+        <button type="button" class="danger" id="clear-btn">Clear list</button>
+      </div>
+      <p class="muted" id="save-note">Saved in this browser with localStorage. Nothing is uploaded.</p>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <h2>Expiration status</h2>
+      <div class="results">
+        <div class="stat"><span>Expired</span><strong id="count-expired">0</strong></div>
+        <div class="stat"><span>Within 30 days</span><strong id="count-30">0</strong></div>
+        <div class="stat"><span>Within 60 days</span><strong id="count-60">0</strong></div>
+        <div class="stat"><span>Within 90 days</span><strong id="count-90">0</strong></div>
+        <div class="stat"><span>Current</span><strong id="count-current">0</strong></div>
+      </div>
+      <div class="field">
+        <label for="filter">Show</label>
+        <select id="filter">
+          <option value="all">All vendors</option>
+          <option value="expired">Expired</option>
+          <option value="d30">Expiring in 30 days</option>
+          <option value="d60">Expiring in 60 days</option>
+          <option value="d90">Expiring in 90 days</option>
+          <option value="current">Current</option>
+          <option value="missing">Missing a date</option>
+        </select>
+      </div>
+      <div id="vendor-list"></div>
+      <p class="muted" id="empty-note">Add a vendor or load the sample list to see statuses.</p>
+      <div class="table-wrap" id="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Vendor</th>
+              <th>GL</th>
+              <th>Workers' comp</th>
+              <th>Auto</th>
+              <th>Worst status</th>
+            </tr>
+          </thead>
+          <tbody id="status-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <p>Load the sample list and set <strong>Check as of</strong> to December 31, 2026. You should see:</p>
+      <ul>
+        <li><strong>Northline Electric LLC</strong> — GL expired on Dec 15, 2026.</li>
+        <li><strong>Harbor Plumbing Co</strong> — workers' comp expires Jan 20, 2027, inside 30 days.</li>
+        <li><strong>Oak &amp; Beam Carpentry</strong> — auto expires Feb 20, 2027, inside 60 days.</li>
+        <li><strong>SiteClean Services</strong> — GL expires Mar 20, 2027, inside 90 days.</li>
+        <li><strong>Ridge Concrete Inc</strong> — all three dates are after April 1, 2027, so current.</li>
+      </ul>
+      <p class="muted">Those sample dates are only for checking the buckets. Use the dates printed on the certificate you actually received.</p>
+    </section>
+
+    <section class="card">
+      <div class="cta-stack">
+        <a class="btn primary" href="https://coi-chaser-3536.apps.grok.bot/?utm_source=greatrafa&amp;utm_medium=free-tool&amp;utm_campaign=coi-expiration-checker">Chase missing and expiring COIs with COI-Chaser →</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">Date tracking only — not insurance, legal, or contract advice. A current date does not mean the certificate meets the job requirements. Confirm limits, endorsements, and named insureds against the contract.</p>
+
+    <section class="card">
+      <h2>How GCs and property managers usually watch COI dates</h2>
+      <p>Most jobs ask each subcontractor or vendor for a certificate of insurance before work starts, then again when a policy renews. The three lines that expire most often on a working list are general liability, workers' compensation, and auto. Umbrella, professional liability, and pollution can matter too; this checker sticks to the three dates people chase every week.</p>
+      <p>The expiration date on the certificate is the end of the policy term shown there. It is not proof the policy is still in force tomorrow, and it is not proof the certificate matches the contract. Carriers can cancel mid-term. A vendor can send last year's certificate. Additional insured and waiver wording can be missing even when the dates look fine.</p>
+      <ul>
+        <li><strong>Expired</strong> — the date is before the as-of date. Treat the vendor as out of date until a new certificate arrives.</li>
+        <li><strong>30 / 60 / 90 days</strong> — the date is still in the future, inside that window. Start the renewal request early enough for a slow vendor.</li>
+        <li><strong>Current</strong> — more than 90 days remain on that line.</li>
+        <li><strong>Missing</strong> — no date was entered. Do not treat a blank as current.</li>
+      </ul>
+      <p>Property managers use the same list for janitorial, HVAC, landscaping, and elevator vendors. The names change. The date chase does not.</p>
+    </section>
+
+    <section class="card">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>What does this COI expiration checker track?</summary>
+        <p>It tracks three common certificate lines for each subcontractor or vendor: general liability, workers' compensation, and auto. You enter the expiration date printed on the certificate, and the checker marks each line as expired, expiring in 30, 60, or 90 days, or current.</p>
+      </details>
+      <details>
+        <summary>Does a current expiration date mean the certificate is acceptable?</summary>
+        <p>No. A date that has not passed only means the policy term on the certificate has not ended. Limits, additional insured wording, waiver of subrogation, and whether the named insured matches the vendor still have to be checked against the contract.</p>
+      </details>
+      <details>
+        <summary>Where is the vendor list stored?</summary>
+        <p>The list stays in this browser. The page can save it in localStorage on your device so it is still there if you reload. Nothing is sent to a server.</p>
+      </details>
+      <details>
+        <summary>Can I export the results?</summary>
+        <p>Yes. Use Export CSV to download the current list with each policy date, days remaining, and status. Open the file in a spreadsheet if you need to share it internally.</p>
+      </details>
+      <details>
+        <summary>How should I use the 30, 60, and 90 day windows?</summary>
+        <p>Many GCs and property managers start asking for a renewal certificate about 30 to 60 days before expiration, and some start at 90 days for vendors who are slow to respond. Those windows are a working habit, not a legal deadline.</p>
+      </details>
+      <details>
+        <summary>Is this insurance or legal advice?</summary>
+        <p>No. This is a date tracker for operators. Confirm coverage, endorsements, and contract insurance requirements with the certificate, the policy, and your broker or counsel.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p><strong>COI-Chaser by LPJ Labs</strong> · <a href="https://x.com/Lpjlabs">https://x.com/Lpjlabs</a></p>
+      <p>Dates stay in your browser. <a href="/">LPJ Labs hub</a></p>
+      <p>Other free tools:
+        <span class="links">
+          <a href="/dot-driver-qualification-file-checklist/">DOT DQ file checklist</a>
+          <a href="/new-bar-restaurant-opening-leads/">Opening leads guide</a>
+          <a href="/conditional-vs-unconditional-lien-waiver/">Lien waiver chooser</a>
+        </span>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "lpj-coi-expiration-checker-v1";
+      var vendors = [];
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function toISODate(date) {
+        return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+      }
+
+      function parseISODate(value) {
+        var parts = String(value || "").split("-").map(Number);
+        if (parts.length !== 3 || parts.some(function (n) { return !n && n !== 0; })) return null;
+        var date = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+        return date;
+      }
+
+      function daysBetween(from, to) {
+        var a = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+        var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+        return Math.round((b - a) / 86400000);
+      }
+
+      function formatLong(date) {
+        return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+
+      function statusFor(iso, asOf) {
+        var date = parseISODate(iso);
+        if (!date) return { key: "missing", label: "Missing date", days: null, date: null };
+        var days = daysBetween(asOf, date);
+        if (days < 0) return { key: "expired", label: "Expired", days: days, date: date };
+        if (days <= 30) return { key: "d30", label: "Expires in 30 days", days: days, date: date };
+        if (days <= 60) return { key: "d60", label: "Expires in 60 days", days: days, date: date };
+        if (days <= 90) return { key: "d90", label: "Expires in 90 days", days: days, date: date };
+        return { key: "current", label: "Current", days: days, date: date };
+      }
+
+      var RANK = { expired: 0, d30: 1, d60: 2, d90: 3, missing: 4, current: 5 };
+
+      function worstStatus(statuses) {
+        return statuses.slice().sort(function (a, b) { return RANK[a.key] - RANK[b.key]; })[0];
+      }
+
+      function asOfDate() {
+        return parseISODate(document.getElementById("as-of").value) || new Date();
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            asOf: document.getElementById("as-of").value,
+            vendors: vendors
+          }));
+        } catch (err) {
+          document.getElementById("save-note").textContent = "This browser blocked localStorage, so the list will not survive a reload.";
+        }
+      }
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && Array.isArray(data.vendors)) vendors = data.vendors;
+          if (data && data.asOf) document.getElementById("as-of").value = data.asOf;
+        } catch (err) {}
+      }
+
+      function sampleVendors() {
+        return [
+          { id: "s1", name: "Northline Electric LLC", gl: "2026-12-15", wc: "2027-06-01", auto: "2027-06-01" },
+          { id: "s2", name: "Harbor Plumbing Co", gl: "2027-08-01", wc: "2027-01-20", auto: "2027-08-01" },
+          { id: "s3", name: "Oak & Beam Carpentry", gl: "2027-09-01", wc: "2027-09-01", auto: "2027-02-20" },
+          { id: "s4", name: "SiteClean Services", gl: "2027-03-20", wc: "2027-10-01", auto: "2027-10-01" },
+          { id: "s5", name: "Ridge Concrete Inc", gl: "2027-11-01", wc: "2027-11-15", auto: "2027-12-01" }
+        ];
+      }
+
+      function lineHtml(label, status) {
+        var extra = status.date ? " · " + formatLong(status.date) + " · " + status.days + " days" : "";
+        return "<div><strong>" + escapeHtml(label) + ":</strong> <span class=\"badge " + status.key + "\">" +
+          escapeHtml(status.label) + "</span><span class=\"muted\">" + extra + "</span></div>";
+      }
+
+      function render() {
+        var asOf = asOfDate();
+        var filter = document.getElementById("filter").value;
+        var counts = { expired: 0, d30: 0, d60: 0, d90: 0, current: 0 };
+        var list = document.getElementById("vendor-list");
+        var body = document.getElementById("status-body");
+        var empty = document.getElementById("empty-note");
+        var tableWrap = document.getElementById("table-wrap");
+        list.innerHTML = "";
+        body.innerHTML = "";
+
+        vendors.forEach(function (vendor) {
+          var gl = statusFor(vendor.gl, asOf);
+          var wc = statusFor(vendor.wc, asOf);
+          var auto = statusFor(vendor.auto, asOf);
+          var worst = worstStatus([gl, wc, auto]);
+          if (counts[worst.key] !== undefined) counts[worst.key] += 1;
+          if (filter !== "all" && worst.key !== filter) return;
+
+          var card = document.createElement("div");
+          card.className = "vendor-card";
+          card.innerHTML = "<div class=\"vendor-head\"><strong>" + escapeHtml(vendor.name) +
+            "</strong><button type=\"button\" class=\"danger\" data-remove=\"" + escapeHtml(vendor.id) +
+            "\">Remove</button></div>" +
+            lineHtml("GL", gl) + lineHtml("Workers' comp", wc) + lineHtml("Auto", auto);
+          list.appendChild(card);
+
+          var row = document.createElement("tr");
+          row.innerHTML = "<td>" + escapeHtml(vendor.name) + "</td>" +
+            "<td><span class=\"badge " + gl.key + "\">" + escapeHtml(gl.label) + "</span></td>" +
+            "<td><span class=\"badge " + wc.key + "\">" + escapeHtml(wc.label) + "</span></td>" +
+            "<td><span class=\"badge " + auto.key + "\">" + escapeHtml(auto.label) + "</span></td>" +
+            "<td><span class=\"badge " + worst.key + "\">" + escapeHtml(worst.label) + "</span></td>";
+          body.appendChild(row);
+        });
+
+        document.getElementById("count-expired").textContent = String(counts.expired);
+        document.getElementById("count-30").textContent = String(counts.d30);
+        document.getElementById("count-60").textContent = String(counts.d60);
+        document.getElementById("count-90").textContent = String(counts.d90);
+        document.getElementById("count-current").textContent = String(counts.current);
+
+        var visible = body.children.length;
+        empty.hidden = vendors.length > 0;
+        tableWrap.hidden = visible === 0;
+        if (vendors.length && !visible) {
+          empty.hidden = false;
+          empty.textContent = "No vendors match this filter.";
+        } else {
+          empty.textContent = "Add a vendor or load the sample list to see statuses.";
+        }
+      }
+
+      function csvEscape(value) {
+        var text = String(value == null ? "" : value);
+        if (/[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+        return text;
+      }
+
+      function exportCsv() {
+        var asOf = asOfDate();
+        var rows = [["Vendor", "GL expiration", "GL status", "GL days", "WC expiration", "WC status", "WC days", "Auto expiration", "Auto status", "Auto days", "Worst status"]];
+        vendors.forEach(function (vendor) {
+          var gl = statusFor(vendor.gl, asOf);
+          var wc = statusFor(vendor.wc, asOf);
+          var auto = statusFor(vendor.auto, asOf);
+          var worst = worstStatus([gl, wc, auto]);
+          rows.push([
+            vendor.name, vendor.gl || "", gl.label, gl.days == null ? "" : gl.days,
+            vendor.wc || "", wc.label, wc.days == null ? "" : wc.days,
+            vendor.auto || "", auto.label, auto.days == null ? "" : auto.days,
+            worst.label
+          ]);
+        });
+        var csv = rows.map(function (row) { return row.map(csvEscape).join(","); }).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "coi-expiration-checker.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("as-of").value = toISODate(new Date());
+      load();
+      if (!document.getElementById("as-of").value) {
+        document.getElementById("as-of").value = toISODate(new Date());
+      }
+
+      document.getElementById("add-btn").addEventListener("click", function () {
+        var name = document.getElementById("vendor-name").value.trim();
+        if (!name) {
+          document.getElementById("vendor-name").focus();
+          return;
+        }
+        vendors.push({
+          id: "v" + Date.now() + Math.random().toString(16).slice(2),
+          name: name,
+          gl: document.getElementById("gl-date").value,
+          wc: document.getElementById("wc-date").value,
+          auto: document.getElementById("auto-date").value
+        });
+        document.getElementById("vendor-name").value = "";
+        document.getElementById("gl-date").value = "";
+        document.getElementById("wc-date").value = "";
+        document.getElementById("auto-date").value = "";
+        save();
+        render();
+      });
+
+      document.getElementById("sample-btn").addEventListener("click", function () {
+        vendors = sampleVendors();
+        document.getElementById("as-of").value = "2026-12-31";
+        save();
+        render();
+      });
+
+      document.getElementById("clear-btn").addEventListener("click", function () {
+        vendors = [];
+        save();
+        render();
+      });
+
+      document.getElementById("export-btn").addEventListener("click", exportCsv);
+      document.getElementById("filter").addEventListener("change", render);
+      document.getElementById("as-of").addEventListener("change", function () {
+        save();
+        render();
+      });
+      document.getElementById("vendor-list").addEventListener("click", function (event) {
+        var id = event.target && event.target.getAttribute("data-remove");
+        if (!id) return;
+        vendors = vendors.filter(function (vendor) { return vendor.id !== id; });
+        save();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
