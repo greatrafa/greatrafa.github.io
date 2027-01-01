@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free COI Tracking Template: Subcontractor Insurance Spreadsheet</title>
+  <meta name="description" content="Download a free CSV and Excel certificate of insurance tracker for subcontractors: GL, workers' comp, auto, umbrella, additional insured, waiver of subrogation, expiration dates, and status.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://greatrafa.github.io/coi-tracking-template/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LPJ Labs">
+  <meta property="og:title" content="Free COI Tracking Template: Subcontractor Insurance Spreadsheet">
+  <meta property="og:description" content="Download a free CSV and Excel certificate of insurance tracker for subcontractors: GL, workers' comp, auto, umbrella, additional insured, waiver of subrogation, expiration dates, and status.">
+  <meta property="og:url" content="https://greatrafa.github.io/coi-tracking-template/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free COI Tracking Template: Subcontractor Insurance Spreadsheet">
+  <meta name="twitter:description" content="Download a free CSV and Excel certificate of insurance tracker for subcontractors: GL, workers' comp, auto, umbrella, additional insured, waiver of subrogation, expiration dates, and status.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Free COI Tracking Template for Subcontractor Insurance",
+    "description": "CSV and Excel certificate of insurance tracker covering GL, workers' compensation, auto, umbrella, additional insured, waiver of subrogation, expiration dates, and status.",
+    "dateModified": "2027-01-01",
+    "datePublished": "2027-01-01",
+    "author": { "@type": "Organization", "name": "LPJ Labs", "url": "https://greatrafa.github.io/" },
+    "publisher": { "@type": "Organization", "name": "LPJ Labs", "url": "https://greatrafa.github.io/" },
+    "mainEntityOfPage": "https://greatrafa.github.io/coi-tracking-template/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://greatrafa.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "COI Tracking Template", "item": "https://greatrafa.github.io/coi-tracking-template/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does this COI tracking template include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One row per subcontractor or vendor, with general liability, workers' compensation, auto, and umbrella carrier, policy, and expiration fields, plus additional insured, waiver of subrogation, certificate received date, status, and notes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a current expiration date mean the certificate is acceptable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A date that has not passed only means the policy term on the certificate has not ended. Limits, additional insured wording, waiver of subrogation, and the named insured still have to be checked against the contract."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an account to download the spreadsheet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The CSV and Excel files download directly. There is no signup and no watermark."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this insurance or legal advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a working list for operators. Confirm coverage, endorsements, and contract insurance requirements with the certificate, the policy, and your broker or counsel."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #eef4f3;
+      --ink: #1c2430;
+      --muted: #5b6573;
+      --card: #fff;
+      --line: #d3e0dc;
+      --accent: #0f5f6b;
+      --accent-ink: #0b4650;
+      --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-ink); }
+    .wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 18px 0 8px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; text-decoration: none; color: var(--ink); }
+    h1 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 8px 0 10px;
+    }
+    .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 16px; }
+    .answer {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+      min-width: 0;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; }
+    h3 { font-size: 1.02rem; margin: 16px 0 6px; }
+    p { margin: 0 0 12px; }
+    ul, ol { padding-left: 1.15rem; margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .btn, .dl {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+    }
+    .dl.ghost { background: #e6f3f4; color: var(--accent-ink); }
+    .cta-stack { display: grid; gap: 10px; }
+    .dl-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .disclaimer {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #f4faf9; }
+    .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    footer { color: var(--muted); font-size: 0.92rem; padding: 8px 0 36px; }
+    footer p { margin: 0 0 8px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 24px); }
+      .card { padding: 16px; }
+      .btn, .dl { width: 100%; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">COI-Chaser tools</a>
+      <a href="/">All free tools</a>
+    </div>
+
+    <h1>Free COI Tracking Template for Subcontractor Insurance</h1>
+    <p class="updated">Last updated: Jan 1, 2027</p>
+    <p class="lede">A blank working spreadsheet for certificates of insurance. Track the dates and endorsements you actually received. No signup and no watermark.</p>
+    <p class="answer">Use this CSV or Excel tracker to list each subcontractor, the general liability, workers' compensation, auto, and umbrella lines, additional insured, waiver of subrogation, expiration dates, and a working status. It is a file you keep on your own computer. It does not read a certificate PDF and it does not decide whether coverage meets a contract.</p>
+    <p class="disclaimer">Working list only — not insurance, legal, or contract advice. A current date does not mean the certificate meets the job requirements.</p>
+
+    <section class="card">
+      <h2>Download the tracker</h2>
+      <p>The Excel file has a Tracker sheet and an Instructions sheet. The CSV has the same columns for anyone who prefers a plain file. Three invented sample rows show how a filled line looks. Replace or delete them before you use the file on a job.</p>
+      <div class="dl-row">
+        <a class="dl" href="subcontractor-insurance-tracker.xlsx" download>Download Excel</a>
+        <a class="dl ghost" href="subcontractor-insurance-tracker.csv" download>Download CSV</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Columns in the template</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Column</th>
+              <th>What to enter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Subcontractor, Trade</td><td>The company on the certificate and the work they do.</td></tr>
+            <tr><td>General liability</td><td>Carrier, policy number, each-occurrence limit, and expiration date.</td></tr>
+            <tr><td>Workers' compensation</td><td>Carrier, policy number, and expiration date.</td></tr>
+            <tr><td>Auto</td><td>Carrier, policy number, and expiration date.</td></tr>
+            <tr><td>Umbrella</td><td>Carrier, policy number, limit, and expiration date, if the contract asks for it.</td></tr>
+            <tr><td>Additional insured</td><td>Yes, No, Pending, or N/A after you read the certificate and endorsements.</td></tr>
+            <tr><td>Waiver of subrogation</td><td>Yes, No, Pending, or N/A after you check the waiver the contract asks for.</td></tr>
+            <tr><td>Certificate received, Status, Notes</td><td>When the current certificate arrived, your working status, and any missing item.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to use the tracker</h2>
+      <ol>
+        <li>Download the Excel or CSV file. No account is required.</li>
+        <li>Delete the invented sample rows, or overwrite them.</li>
+        <li>Add one subcontractor or vendor per row before they start work.</li>
+        <li>Copy carrier, policy number, limits, and expiration dates from the certificate, not from memory.</li>
+        <li>Mark additional insured and waiver of subrogation only after you read the certificate and any endorsement pages.</li>
+        <li>Set status to Current, Expiring soon, Expired, Missing certificate, Missing endorsement, or Do not use.</li>
+        <li>Sort by the soonest expiration date. Many offices start asking for a renewal 30 to 60 days ahead. That window is a habit, not a legal deadline.</li>
+        <li>Keep the certificate PDF with the job file. This sheet only tracks what you typed.</li>
+      </ol>
+      <p>If you want the dates checked in the browser, use the free <a href="/coi-expiration-checker/">COI expiration checker</a>. That tool watches GL, workers' comp, and auto dates and can export CSV. This spreadsheet adds umbrella, additional insured, and waiver of subrogation for a fuller job list.</p>
+    </section>
+
+    <section class="card">
+      <h2>Invented sample rows</h2>
+      <p>These names and dates are made up so you can see a filled tracker. They are not real vendors.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subcontractor</th>
+              <th>What the sample shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Northline Electric LLC</td>
+              <td>GL expired on Dec 15, 2026. Status is Expired even if other lines still have later dates.</td>
+            </tr>
+            <tr>
+              <td>Harbor Plumbing Co</td>
+              <td>Workers' comp expires Jan 20, 2027. Additional insured is still Pending.</td>
+            </tr>
+            <tr>
+              <td>Oak and Beam Carpentry</td>
+              <td>Waiver of subrogation is No. Status is Missing endorsement.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cta-stack">
+        <a class="btn" href="/coi-expiration-checker/">Check expiration dates with the free COI checker</a>
+        <a class="btn" href="https://coi-chaser-3536.apps.grok.bot/?utm_source=tools">Chase missing and expiring COIs with COI-Chaser →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Frequently asked questions</h2>
+      <details open>
+        <summary>What does this COI tracking template include?</summary>
+        <p>One row per subcontractor or vendor, with general liability, workers' compensation, auto, and umbrella carrier, policy, and expiration fields, plus additional insured, waiver of subrogation, certificate received date, status, and notes.</p>
+      </details>
+      <details>
+        <summary>Does a current expiration date mean the certificate is acceptable?</summary>
+        <p>No. A date that has not passed only means the policy term on the certificate has not ended. Limits, additional insured wording, waiver of subrogation, and the named insured still have to be checked against the contract.</p>
+      </details>
+      <details>
+        <summary>Do I need an account to download the spreadsheet?</summary>
+        <p>No. The CSV and Excel files download directly. There is no signup and no watermark.</p>
+      </details>
+      <details>
+        <summary>Is this insurance or legal advice?</summary>
+        <p>No. This is a working list for operators. Confirm coverage, endorsements, and contract insurance requirements with the certificate, the policy, and your broker or counsel.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p><strong>COI-Chaser by LPJ Labs</strong> · <a href="https://x.com/Lpjlabs">https://x.com/Lpjlabs</a></p>
+      <p><a href="/">LPJ Labs hub</a> · <a href="/coi-expiration-checker/">COI expiration checker</a></p>
+      <p>Other free tools:
+        <span class="links">
+          <a href="/dot-driver-qualification-file-checklist/">DOT DQ file checklist</a>
+          <a href="/conditional-vs-unconditional-lien-waiver/">Lien waiver chooser</a>
+        </span>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
