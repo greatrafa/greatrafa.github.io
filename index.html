@@ -118,6 +118,53 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "LPJ Labs",
+    "url": "https://greatrafa.github.io/",
+    "sameAs": ["https://x.com/Lpjlabs"],
+    "owns": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AllergenGuard",
+        "url": "https://allergenguard.apps.grok.bot/",
+        "description": "Nutrition facts and Big 9 allergen labels for small food makers."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BackflowCert AI",
+        "url": "https://backflowcert.apps.grok.bot/",
+        "description": "Backflow test reports and due-date reminders."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "LienWaiver Autopilot",
+        "url": "https://lienwaiver-autopilot.apps.grok.bot/",
+        "description": "Lien waivers for contractors."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "DQ File Keeper",
+        "url": "https://dq-file-keeper.apps.grok.bot/",
+        "description": "DOT driver qualification files for 2-25 truck fleets."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "COI-Chaser",
+        "url": "https://coi-chaser-3536.apps.grok.bot/",
+        "description": "Subcontractor insurance certificate tracking."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pour Radar",
+        "url": "https://www.getpourradar.com/",
+        "description": "New bar and restaurant liquor license leads."
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f4f1ea;
@@ -230,6 +277,21 @@
     .dq .btn { background: #9a4d12; }
     .pour .tag { color: #9f1239; }
     .pour .btn { background: #9f1239; }
+    .app-actions {
+      display: grid;
+      gap: 8px;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .food .btn.secondary { color: #0f6e56; }
+    .water .btn.secondary { color: #1d4e89; }
+    .lien .btn.secondary { color: #9a3412; }
+    .coi .btn.secondary { color: #0f5f6b; }
+    .dq .btn.secondary { color: #9a4d12; }
+    .pour .btn.secondary { color: #9f1239; }
     .note {
       background: #fff;
       border: 1px solid var(--line);
@@ -264,6 +326,66 @@
       <h1>Free Small-Business Compliance &amp; Operations Tools</h1>
       <p class="lede">Fast, browser-only helpers for kitchens, backflow testers, contractors, small fleets, and beverage reps. Paste, calculate, track dates, or follow a public-record lookup — no account, no install, and tool data stays on your device.</p>
     </header>
+
+    <section aria-labelledby="apps-heading">
+      <h2 class="section-title" id="apps-heading">Our apps</h2>
+      <div class="grid">
+        <article class="card food">
+          <div class="tag">AllergenGuard</div>
+          <h2>AllergenGuard</h2>
+          <p>Nutrition facts and Big 9 allergen labels for small food makers.</p>
+          <div class="app-actions">
+            <a class="btn secondary" href="/big-9-allergen-checker/">Open free allergen checker</a>
+            <a class="btn" href="https://allergenguard.apps.grok.bot/?utm_source=hub&amp;utm_medium=site">Open AllergenGuard</a>
+          </div>
+        </article>
+        <article class="card water">
+          <div class="tag">BackflowCert AI</div>
+          <h2>BackflowCert AI</h2>
+          <p>Backflow test reports and due-date reminders.</p>
+          <div class="app-actions">
+            <a class="btn secondary" href="/backflow-test-due-date-calculator/">Open free due-date calculator</a>
+            <a class="btn" href="https://backflowcert.apps.grok.bot/?utm_source=hub&amp;utm_medium=site">Open BackflowCert AI</a>
+          </div>
+        </article>
+        <article class="card lien">
+          <div class="tag">LienWaiver Autopilot</div>
+          <h2>LienWaiver Autopilot</h2>
+          <p>Lien waivers for contractors.</p>
+          <div class="app-actions">
+            <a class="btn secondary" href="/conditional-vs-unconditional-lien-waiver/">Open free waiver chooser</a>
+            <a class="btn" href="https://lienwaiver-autopilot.apps.grok.bot/?utm_source=hub&amp;utm_medium=site">Open LienWaiver Autopilot</a>
+          </div>
+        </article>
+        <article class="card dq">
+          <div class="tag">DQ File Keeper</div>
+          <h2>DQ File Keeper</h2>
+          <p>DOT driver qualification files for 2-25 truck fleets.</p>
+          <div class="app-actions">
+            <a class="btn secondary" href="/dot-driver-qualification-file-checklist/">Open free DQ checklist</a>
+            <a class="btn" href="https://dq-file-keeper.apps.grok.bot/?utm_source=hub&amp;utm_medium=site">Open DQ File Keeper</a>
+          </div>
+        </article>
+        <article class="card coi">
+          <div class="tag">COI-Chaser</div>
+          <h2>COI-Chaser</h2>
+          <p>Subcontractor insurance certificate tracking.</p>
+          <div class="app-actions">
+            <a class="btn secondary" href="/coi-expiration-checker/">Open free COI checker</a>
+            <a class="btn" href="https://coi-chaser-3536.apps.grok.bot/?utm_source=hub&amp;utm_medium=site">Open COI-Chaser</a>
+          </div>
+        </article>
+        <article class="card pour">
+          <div class="tag">Pour Radar</div>
+          <h2>Pour Radar</h2>
+          <p>New bar and restaurant liquor license leads.</p>
+          <div class="app-actions">
+            <a class="btn secondary" href="/new-bar-restaurant-opening-leads/">Open free opening-leads guide</a>
+            <a class="btn" href="https://www.getpourradar.com/?utm_source=hub&amp;utm_medium=site">Open Pour Radar</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section class="grid" aria-label="Mini tools">
       <article class="card food">
