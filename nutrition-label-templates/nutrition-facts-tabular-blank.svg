@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" role="img" aria-label="Blank tabular Nutrition Facts template">
+  <rect width="920" height="360" fill="#ffffff"/>
+  <rect x="8" y="8" width="904" height="344" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="20" y="40" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Nutrition Facts</text>
+  <text x="20" y="68" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="12">________ servings per container</text>
+  <text x="20" y="100" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Serving size</text>
+  <text x="20" y="122" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">________</text>
+  <text x="20" y="164" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Calories</text>
+  <text x="20" y="182" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">per serving</text>
+  <text x="20" y="216" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">________</text>
+  <line x1="230" y1="16" x2="230" y2="268" stroke="#000" stroke-width="1"/>
+  <line x1="560" y1="16" x2="560" y2="268" stroke="#000" stroke-width="1"/>
+  <text x="242" y="36" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Amount/serving</text>
+  <text x="450" y="36" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">% Daily Value*</text>
+  <text x="242" y="64" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Total Fat ________g</text>
+  <text x="490" y="64" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="258" y="90" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="400">Saturated Fat ________g</text>
+  <text x="490" y="90" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="258" y="116" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" font-style="italic">Trans Fat ________g</text>
+  <text x="242" y="142" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Cholesterol ________mg</text>
+  <text x="490" y="142" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="242" y="168" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Sodium ________mg</text>
+  <text x="490" y="168" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="572" y="36" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Amount/serving</text>
+  <text x="790" y="36" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">% Daily Value*</text>
+  <text x="572" y="64" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Total Carbohydrate ________g</text>
+  <text x="830" y="64" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="572" y="90" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="400">Dietary Fiber ________g</text>
+  <text x="830" y="90" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="572" y="116" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="400">Total Sugars ________g</text>
+  <text x="572" y="142" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="400">Includes ________g Added Sugars</text>
+  <text x="830" y="142" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">____%</text>
+  <text x="572" y="168" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Protein ________g</text>
+  <line x1="16" y1="276" x2="904" y2="276" stroke="#000" stroke-width="4"/>
+  <text x="20" y="302" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="12">Vitamin D ________mcg ____%   •   Calcium ________mg ____%   •   Iron ________mg ____%   •   Potassium ________mg ____%</text>
+  <text x="20" y="328" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="11">* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet.</text>
+  <text x="20" y="342" font-family="Liberation Sans, Helvetica, Arial, sans-serif" font-size="11">2,000 calories a day is used for general nutrition advice.</text>
+</svg>

@@ -16,6 +16,9 @@ Static GitHub Pages site for LPJ Labs free browser tools and guides:
 - [Michigan Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/michigan/)
 - [Indiana Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/indiana/)
 - [New York Cottage Food Law](https://greatrafa.github.io/cottage-food-laws/new-york/)
+- [Nutrition Label Templates](https://greatrafa.github.io/nutrition-label-templates/)
+- [COI Tracking Template](https://greatrafa.github.io/coi-tracking-template/)
+- [Backflow Test Report Form](https://greatrafa.github.io/backflow-test-report-form/)
 
 Served from the repository root at [https://greatrafa.github.io/](https://greatrafa.github.io/). No build step.
 
